@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Skibidisoft - Latihan Soal Seni Budaya XI Gasal 2026</title>
+<style>
+  :root {
+    --primary-blue: #1565c0;
+    --dark-blue: #0d47a1;
+    --light-blue: #e3f2fd;
+    --accent-orange: #f59e0b;
+    --accent-orange-hover: #d97706;
+    --success-green: #16a34a;
+    --danger-red: #dc2626;
+    --bg-gray: #f0f4f8;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    width: 100%;
+    max-width: 900px;
+    background: #ffffff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .btn-daftar {
+    background-color: var(--primary-blue);
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+    box-shadow: 0 2px 5px rgba(21, 101, 192, 0.3);
+  }
+
+  .btn-daftar:hover {
+    background-color: var(--dark-blue);
+  }
+
+  .clock-display {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: #f8fafc;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* Blue Header Banner (Skibidisoft Style) */
+  .header-banner {
+    width: 100%;
+    max-width: 900px;
+    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+    color: white;
+    padding: 24px 20px 70px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-banner::after {
+    content: "";
+    position: absolute;
+    bottom: -30px;
+    left: -10%;
+    width: 120%;
+    height: 60px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .avatar-circle {
+    width: 72px;
+    height: 72px;
+    background: #ffffff;
+    border-radius: 50%;
+    margin: 0 auto 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border: 3px solid #90caf9;
+  }
+
+  .avatar-circle svg {
+    width: 44px;
+    height: 44px;
+    fill: #1565c0;
+  }
+
+  .student-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .student-class {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  /* Main Question Card */
+  .main-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 0 16px 40px 16px;
+    margin-top: -48px;
+    z-index: 10;
+  }
+
+  .question-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .q-number-badge {
+    background: var(--primary-blue);
+    color: white;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+
+  .q-type-badge {
+    background: var(--light-blue);
+    color: var(--dark-blue);
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .q-text {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #1e293b;
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  /* Visual Illustration Box */
+  .q-visual {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .q-visual svg {
+    max-width: 100%;
+    height: auto;
+    max-height: 250px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  }
+
+  .q-visual-caption {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* Options Styling */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #ffffff;
+  }
+
+  .option-item:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+
+  .option-item.selected {
+    border-color: var(--primary-blue);
+    background: #eff6ff;
+  }
+
+  .option-item.correct-review {
+    border-color: var(--success-green);
+    background: #dcfce7;
+  }
+
+  .option-item.wrong-review {
+    border-color: var(--danger-red);
+    background: #fee2e2;
+  }
+
+  .opt-letter {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-item.selected .opt-letter {
+    background: var(--primary-blue);
+    color: #ffffff;
+  }
+
+  .opt-checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-weight: bold;
+    color: transparent;
+  }
+
+  .option-item.selected .opt-checkbox {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+  }
+
+  .opt-content {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #1e293b;
+  }
+
+  /* True/False Table */
+  .tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .tf-table th, .tf-table td {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .tf-table th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+  }
+
+  .tf-table th:first-child {
+    text-align: left;
+  }
+
+  .tf-radio-cell {
+    text-align: center !important;
+    width: 85px;
+  }
+
+  .tf-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.15s;
+  }
+
+  .tf-btn.active-true {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+  }
+
+  .tf-btn.active-false {
+    background: #475569;
+    color: white;
+    border-color: #475569;
+  }
+
+  /* Essay Box */
+  .essay-textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    resize: vertical;
+    margin-bottom: 16px;
+    outline: none;
+  }
+
+  .essay-textarea:focus {
+    border-color: var(--primary-blue);
+  }
+
+  /* Explanation Box (shown after submit) */
+  .explanation-box {
+    display: none;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #14532d;
+  }
+
+  .explanation-box.show {
+    display: block;
+  }
+
+  /* Bottom Navigation Buttons (Skibidisoft Stacked Rounded Pills) */
+  .nav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 340px;
+    width: 100%;
+    margin: 10px auto 0 auto;
+  }
+
+  .nav-btn {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    text-align: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  }
+
+  .nav-btn:active {
+    transform: scale(0.98);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-prev {
+    background-color: var(--primary-blue);
+  }
+
+  .btn-ragu {
+    background-color: var(--accent-orange);
+  }
+
+  .btn-next {
+    background-color: var(--primary-blue);
+  }
+
+  .btn-finish {
+    background-color: var(--success-green);
+  }
+
+  /* Modal Daftar Soal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 20px;
+    padding: 22px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .modal-close {
+    background: #f1f5f9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .grid-soal {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .grid-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .grid-item.answered {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+  }
+
+  .grid-item.ragu {
+    background: var(--accent-orange);
+    color: white;
+    border-color: var(--accent-orange);
+  }
+
+  .grid-item.current {
+    box-shadow: 0 0 0 3px #93c5fd;
+  }
+
+  .grid-tag {
+    font-size: 9px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .legend {
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* Result Banner */
+  .result-summary {
+    display: none;
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .result-summary.show {
+    display: block;
+  }
+
+  .score-big {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary-blue);
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <button class="btn-daftar" onclick="toggleModal(true)">
+      <span>&#9776;</span> Daftar Soal
+    </button>
+    <div class="clock-display" id="liveClock">12:30:00</div>
+  </div>
+
+  <!-- Header Banner -->
+  <div class="header-banner">
+    <div class="avatar-circle">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+      </svg>
+    </div>
+    <div class="student-name">latsol seni budaya</div>
+    <div class="student-class">source: kisi2 gugel chat</div>
+  </div>
+
+  <!-- Main Card -->
+  <div class="main-container">
+    <div class="question-card">
+      <div>
+        <!-- Result Summary Banner -->
+        <div class="result-summary" id="resultSummary">
+          <div style="font-weight: 700; color: #1e3a8a; margin-bottom: 4px;">UJIAN SELESAI — MODE PEMBAHASAN AKTIF</div>
+          <div class="score-big" id="scoreDisplay">Skor Objektif: 0 / 100</div>
+          <div style="font-size: 13px; color: #475569; margin-top: 4px;" id="scoreDetail"></div>
+        </div>
+
+        <!-- Question Header -->
+        <div class="q-meta">
+          <span class="q-number-badge" id="qNumberBadge">Soal No. 1 / 40</span>
+          <span class="q-type-badge" id="qTypeBadge">Pilihan Ganda (A-E)</span>
+        </div>
+
+        <!-- Question Body -->
+        <div id="questionArea"></div>
+
+        <!-- Pembahasan -->
+        <div class="explanation-box" id="explanationBox"></div>
+      </div>
+
+      <!-- Bottom Navigation Buttons -->
+      <div class="nav-buttons">
+        <button class="nav-btn btn-prev" id="btnPrev" onclick="prevQuestion()">Sebelumnya</button>
+        <button class="nav-btn btn-ragu" id="btnRagu" onclick="toggleRagu()">Ragu-ragu</button>
+        <button class="nav-btn btn-next" id="btnNext" onclick="nextQuestion()">Selanjutnya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Daftar Soal -->
+  <div class="modal-overlay" id="soalModal" onclick="if(event.target===this) toggleModal(false)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size: 17px; color: #0f172a;">Navigasi Daftar Soal (40 Butir)</h3>
+        <button class="modal-close" onclick="toggleModal(false)">&times;</button>
+      </div>
+      <div class="grid-soal" id="gridSoal"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#1565c0"></i> Sudah Dijawab</span>
+        <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+        <span><i class="dot" style="background:#fff; border:1px solid #cbd5e1"></i> Belum Dijawab</span>
+      </div>
+      <button class="nav-btn btn-finish" style="margin-top: 18px;" id="btnSubmitModal" onclick="submitExam()">Selesai & Koreksi Jawaban</button>
+    </div>
+  </div>
+
+<script>
+// Live Clock
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+  document.getElementById('liveClock').textContent = `${h}:${m}:${s} WIB`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// 40 HOTS Questions Seni Rupa 2 Dimensi & Apresiasi Kelas XI Semester 1 (Kurikulum Merdeka)
+// Disesuaikan dengan materi SENI.pdf & APRESIASI.pdf serta kisi-kisi ASAS 2026 (1-14)
+// 1-27: PG Biasa (A-E)
+// 28-32: PG Kompleks (5 soal)
+// 33-37: Benar/Salah (5 soal)
+// 38-40: Esai (3 soal)
+
+const questions = [
+  {
+    "no": 1,
+    "type": "PG",
+    "text": "Berdasarkan materi Seni Rupa 2 Dimensi, suatu karya disebut dua dimensi karena hanya memiliki dua ukuran atau sisi (panjang dan lebar) pada permukaan datar tanpa dimensi ketiga yaitu ruang (z). Jika sebuah lukisan menampilkan pemandangan sungai, perahu, dan pepohonan yang tampak berjarak jauh, alasan karya tersebut tetap tergolong seni rupa dua dimensi adalah...",
+    "visualSvg": `<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="420" height="112" fill="#bae6fd"/>
+      <circle cx="315" cy="42" r="20" fill="#fde047"/>
+      <path d="M0 90 Q105 64 210 88 T420 76 L420 112 L0 112 Z" fill="#4ade80"/>
+      <rect x="0" y="112" width="420" height="68" fill="#38bdf8"/>
+      <polygon points="110,136 165,136 155,150 120,150" fill="#78350f"/>
+      <line x1="138" y1="136" x2="138" y2="96" stroke="#451a03" stroke-width="2.5"/>
+      <polygon points="138,98 164,124 138,124" fill="#ffffff"/>
+    </svg>`,
+    "caption": "Ilustrasi 1: Lukisan pemandangan pada bidang datar dengan kesan kedalaman visual.",
+    "options": [
+      "Karyanya berada pada permukaan datar dengan panjang dan lebar saja, sedangkan kesan kedalaman ruangnya bersifat ilusi/semu, bukan ruang fisik (z) yang bervolume.",
+      "Karyanya dibuat di atas papan kayu sehingga seluruh bagiannya memiliki ketebalan yang sama di setiap sudut.",
+      "Karyanya menggunakan warna biru dan hijau sehingga otomatis termasuk seni rupa murni dua dimensi.",
+      "Karyanya menampilkan objek perahu yang lebih kecil daripada awan di langit.",
+      "Karyanya dapat dilihat dari bagian belakang kanvas dengan hasil gambar yang identik."
+    ],
+    "answer": 0,
+    "explanation": "Sesuai materi, seni rupa 2 dimensi hanya memiliki dua ukuran (panjang dan lebar) pada permukaan datar tanpa dimensi ketiga (ruang/z). Kesan kedalaman pada bidang datar hanyalah ilusi/ruang semu."
+  },
+  {
+    "no": 2,
+    "type": "PG",
+    "text": "Perhatikan contoh-contoh karya dua dimensi pada ilustrasi berikut! Berdasarkan klasifikasi contoh seni rupa 2 dimensi pada materi, pasangan yang tepat antara jenis karya dan ciri pembuatannya adalah...",
+    "visualSvg": `<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="420" height="180" fill="#f1f5f9"/>
+      <rect x="24" y="26" width="112" height="126" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="38" y="42" width="84" height="54" fill="#fb923c"/>
+      <circle cx="80" cy="69" r="16" fill="#fef08a"/>
+      <rect x="38" y="106" width="84" height="8" fill="#334155"/>
+      <rect x="38" y="120" width="60" height="6" fill="#94a3b8"/>
+      <text x="80" y="144" font-size="10" text-anchor="middle" fill="#1e293b" font-weight="bold">DKV / Brosur</text>
+
+      <rect x="154" y="26" width="112" height="126" fill="#fffbeb" stroke="#64748b" stroke-width="1.5"/>
+      <path d="M172 125 Q210 55 248 125" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+      <line x1="184" y1="98" x2="236" y2="98" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="210" y="144" font-size="10" text-anchor="middle" fill="#1e293b" font-weight="bold">Gambar Pensil</text>
+
+      <rect x="284" y="26" width="112" height="126" fill="#fef2f2" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="298" y="42" width="84" height="76" fill="#dc2626"/>
+      <circle cx="340" cy="80" r="20" fill="#fde047"/>
+      <text x="340" y="144" font-size="10" text-anchor="middle" fill="#1e293b" font-weight="bold">Lukisan / Grafis</text>
+    </svg>`,
+    "caption": "Ilustrasi 2: Ragam contoh karya seni rupa dua dimensi pada bidang datar.",
+    "options": [
+      "Seni grafis dibuat melalui cetakan (seperti cetakan kayu, stempel, atau sablon), sedangkan DKV/desain grafis biasa dibuat dengan aplikasi komputer lalu dicetak (seperti brosur, banner, atau website).",
+      "Gambar selalu dibuat menggunakan cat minyak dan kanvas berbingkai kayu spanram.",
+      "Lukisan merupakan karya yang dibuat khusus melalui stempel atau sablon di atas kertas.",
+      "DKV hanya mencakup gambar ilustrasi dengan pensil di atas kertas tanpa bantuan komputer.",
+      "Semua karya dua dimensi hanya dapat dibuat di atas permukaan plastik."
+    ],
+    "answer": 0,
+    "explanation": "Dalam materi dijelaskan bahwa seni grafis dibuat melalui cetakan (cetakan kayu, stempel, sablon), gambar menggunakan media gambar seperti pensil di atas kertas, dan DKV/desain grafis biasa dibuat dengan aplikasi komputer lalu dicetak (brosur, banner, website)."
+  },
+  {
+    "no": 3,
+    "type": "PG",
+    "text": "Dalam unsur fisik seni rupa 2 dimensi, istilah 'raut' mencakup bidang dan bentuk. Berdasarkan materi, perbedaan mendasar antara bidang dan bangun/bentuk pada karya dua dimensi adalah...",
+    "visualSvg": `<svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="420" height="170" fill="#1e293b"/>
+      <polygon points="75,122 125,44 175,122" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/>
+      <text x="125" y="146" font-size="11" text-anchor="middle" fill="#e2e8f0">Bidang (Datar)</text>
+
+      <polygon points="255,65 305,38 355,65 305,92" fill="#cbd5e1"/>
+      <polygon points="255,65 305,92 305,134 255,107" fill="#64748b"/>
+      <polygon points="305,92 355,65 355,107 305,134" fill="#475569"/>
+      <text x="305" y="152" font-size="11" text-anchor="middle" fill="#e2e8f0">Bentuk / Bangun (Ilusi Volume)</text>
+    </svg>`,
+    "caption": "Ilustrasi 3: Bidang datar dan bangun/bentuk dengan ilusi volume pada karya 2D.",
+    "options": [
+      "Bidang menunjuk wujud benda yang datar, sedangkan bangun/bentuk menunjuk wujud benda yang tampak memiliki volume (mass) yang pada seni rupa 2D sifatnya hanya ilusi.",
+      "Bidang selalu memiliki kedalaman fisik nyata, sedangkan bangun/bentuk tidak memiliki garis tepi.",
+      "Bidang hanya terdapat pada karya tiga dimensi, sedangkan bangun/bentuk hanya ada pada garis lurus.",
+      "Bangun/bentuk adalah prinsip nonfisik, sedangkan bidang adalah teknik pewarnaan.",
+      "Keduanya memiliki arti yang bertolak belakang dengan unsur garis."
+    ],
+    "answer": 0,
+    "explanation": "Sesuai materi: bidang menunjuk wujud benda yang datar, sedangkan bangun/bentuk menunjuk wujud benda yang tampak memiliki volume (mass), yang pada seni rupa 2 dimensi hanya berupa ilusi."
+  },
+  {
+    "no": 4,
+    "type": "PG",
+    "text": "Perhatikan ilustrasi unsur gelap-terang pada kubus berikut! Bagian yang paling terkena cahaya disebut highlight, bagian peralihan disebut midtone, dan bagian yang kurang terkena cahaya disebut shading. Tujuan pengolahan unsur gelap-terang tersebut pada karya seni rupa 2 dimensi adalah...",
+    "visualSvg": `<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="420" height="180" fill="#1e293b"/>
+      <circle cx="88" cy="48" r="18" fill="#cbd5e1"/>
+      <text x="88" y="79" font-size="10" text-anchor="middle" fill="#f8fafc">Highlight</text>
+
+      <circle cx="88" cy="102" r="18" fill="#94a3b8"/>
+      <text x="88" y="133" font-size="10" text-anchor="middle" fill="#f8fafc">Midtone</text>
+
+      <circle cx="88" cy="152" r="16" fill="#475569"/>
+      <text x="88" y="175" font-size="10" text-anchor="middle" fill="#f8fafc">Shading</text>
+
+      <polygon points="210,64 265,36 320,64 265,92" fill="#cbd5e1"/>
+      <polygon points="210,64 265,92 265,146 210,118" fill="#94a3b8"/>
+      <polygon points="265,92 320,64 320,118 265,146" fill="#475569"/>
+    </svg>`,
+    "caption": "Ilustrasi 4: Rekaan perbedaan intensitas cahaya (highlight, midtone, shading) pada bentuk kubus.",
+    "options": [
+      "Merepresentasikan perbedaan intensitas cahaya yang jatuh pada permukaan benda agar bagian yang terkena cahaya tampak terang, bagian kurang terkena cahaya tampak gelap, dan muncul kesan kedalaman/volume.",
+      "Menghapus perbedaan terang dan gelap agar seluruh sisi benda terlihat sama rata.",
+      "Mengubah permukaan datar menjadi berongga tembus pandang secara fisik.",
+      "Menunjukkan bahwa warna primer tidak dapat dicampur dengan warna netral.",
+      "Menghilangkan unsur ruang pada latar belakang gambar."
+    ],
+    "answer": 0,
+    "explanation": "Dalam materi dijelaskan bahwa gelap-terang adalah rekaan perbedaan intensitas cahaya yang jatuh pada permukaan benda: bagian yang terkena cahaya dibuat lebih terang dan yang kurang terkena cahaya tampak lebih gelap."
+  },
+  {
+    "no": 5,
+    "type": "PG",
+    "text": "Dalam materi unsur seni rupa 2 dimensi, tekstur (barik) terbagi menjadi tekstur asli dan tekstur semu (buatan). Jika seorang pelukis menambahkan cat timbul yang terasa kasar saat diraba jari, sekaligus menggambar pola anyaman datar di bagian lain yang tampak berserat secara visual namun rata saat diraba, maka analisis yang tepat adalah...",
+    "visualSvg": `<svg viewBox="0 0 420 165" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="420" height="165" fill="#1e293b"/>
+      <circle cx="135" cy="82" r="46" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <g stroke="#e2e8f0" stroke-width="1.3">
+        <line x1="98" y1="62" x2="172" y2="62"/><line x1="94" y1="74" x2="176" y2="74"/>
+        <line x1="94" y1="86" x2="176" y2="86"/><line x1="98" y1="98" x2="172" y2="98"/>
+        <line x1="115" y1="42" x2="115" y2="122"/><line x1="135" y1="38" x2="135" y2="126"/>
+        <line x1="155" y1="42" x2="155" y2="122"/>
+      </g>
+      <text x="135" y="148" font-size="10" text-anchor="middle" fill="#cbd5e1">Pola Visual (Semu)</text>
+
+      <circle cx="285" cy="82" r="46" fill="#475569" stroke="#f8fafc" stroke-width="2.5"/>
+      <circle cx="268" cy="68" r="4" fill="#f8fafc"/><circle cx="286" cy="62" r="4" fill="#f8fafc"/>
+      <circle cx="304" cy="70" r="4" fill="#f8fafc"/><circle cx="272" cy="88" r="4" fill="#f8fafc"/>
+      <circle cx="292" cy="86" r="4" fill="#f8fafc"/><circle cx="306" cy="96" r="4" fill="#f8fafc"/>
+      <text x="285" y="148" font-size="10" text-anchor="middle" fill="#cbd5e1">Bintik Timbul (Asli)</text>
+    </svg>`,
+    "caption": "Ilustrasi 5: Perbandingan pola tekstur semu dan permukaan bintik timbul.",
+    "options": [
+      "Cat timbul merupakan tekstur asli karena ada perbedaan ketinggian permukaan nyata yang dapat diraba, sedangkan pola anyaman datar merupakan tekstur semu/buatan yang direka lewat unsur rupa.",
+      "Cat timbul merupakan tekstur semu karena menggunakan cat, sedangkan pola anyaman datar merupakan tekstur asli.",
+      "Kedua-duanya tergolong tekstur asli karena berada pada karya seni rupa 2 dimensi.",
+      "Tekstur semu hanya dapat dirasakan melalui indra penciuman.",
+      "Tekstur asli tidak boleh muncul pada karya seni rupa dua dimensi."
+    ],
+    "answer": 0,
+    "explanation": "Sesuai materi: tekstur asli adalah perbedaan ketinggian permukaan objek yang nyata dan dapat diraba (seperti cat timbul), sedangkan tekstur semu/buatan adalah kesan semu permukaan yang direka melalui pengolahan unsur garis, gelap-terang, dsb."
+  },
+  {
+    "no": 6,
+    "type": "PG",
+    "text": "Menurut teori warna Brewster pada materi, seluruh warna berasal dari tiga warna pokok (primer), yaitu merah, kuning, dan biru, dengan berbagai teknik penggunaan warna seperti harmonis, heraldis, murni, monokromatik, dan polikromatik. Jika sebuah poster hanya mengolah variasi terang-gelap dan tingkatan dari satu jenis warna saja, teknik penggunaan warna tersebut mengarah pada...",
+    "options": [
+      "Monokromatik",
+      "Polikromatik penuh",
+      "Heraldis murni",
+      "Warna primer tanpa pencampuran",
+      "Komposisi tanpa unsur warna"
+    ],
+    "answer": 0,
+    "explanation": "Dalam materi disebutkan teori warna Brewster dengan tiga warna pokok (merah, kuning, biru) serta teknik penggunaan warna seperti harmonis, heraldis, murni, monokromatik (satu warna), dan polikromatik (banyak warna)."
+  },
+  {
+    "no": 7,
+    "type": "PG",
+    "text": "Dalam materi Medium dan Bahan Karya Seni Rupa 2 Dimensi, bahan adalah material habis pakai yang terdiri atas bahan utama (medium) dan bahan penunjang, serta dapat dikategorikan berdasarkan sumbernya (alami vs sintetis) dan sifat materialnya. Pada karya lukis kanvas berbingkai kayu pembentang (spanram), kedudukan kayu pembentang tersebut adalah...",
+    "options": [
+      "Bahan penunjang (spanram / stretch board) yang berfungsi sebagai bingkai pembentang kanvas.",
+      "Bahan utama (medium) yang wajib habis tercampur ke dalam cat.",
+      "Alat cetak untuk menggandakan lukisan menjadi banyak lembar.",
+      "Bahan alami yang tidak boleh bersentuhan dengan kanvas.",
+      "Unsur nonfisik yang mengatur prinsip keseimbangan."
+    ],
+    "answer": 0,
+    "explanation": "Sesuai materi: kanvas dan cat berfungsi sebagai bahan utama (medium), sedangkan kayu pembentang kanvas yang disebut spanram (stretch board) berfungsi sebagai bahan penunjang."
+  },
+  {
+    "no": 8,
+    "type": "PG",
+    "text": "Materi menyebutkan bahwa kemajuan teknologi membuat berkarya seni rupa dapat diasistensi menggunakan komputer, namun komputer hanyalah alat bantu karena karya seni atau desain tetap membutuhkan kepekaan rasa (sense of art) yang khas dimiliki manusia. Makna kritis dari pernyataan tersebut adalah...",
+    "options": [
+      "Perangkat lunak dan komputer mempermudah proses teknis, tetapi gagasan, kepekaan rasa seni (sense of art), dan ciri khas ekspresi tetap bersumber dari manusia/perupa.",
+      "Komputer dapat menggantikan sepenuhnya peran seniman dan kepekaan rasa manusia.",
+      "Karya yang dibuat dengan bantuan komputer bukan termasuk karya seni rupa dua dimensi.",
+      "Alat bantu seperti penggaris dan gunting tidak diperlukan lagi dalam seni rupa.",
+      "Setiap manusia memiliki kepekaan rasa yang persis sama tanpa ciri khas."
+    ],
+    "answer": 0,
+    "explanation": "Materi menegaskan bahwa komputer hanyalah alat bantu dan kepekaan rasa seni atau sense of art merupakan kompetensi unik dan khas yang hanya dimiliki manusia."
+  },
+  {
+    "no": 9,
+    "type": "PG",
+    "text": "Berdasarkan kategori alat berkarya seni rupa 2 dimensi pada materi, alat pemotong (seperti gunting atau pisau) dan alat pengukur tergolong ke dalam...",
+    "options": [
+      "Alat penunjang yang tidak secara khusus hanya untuk seni rupa, namun sangat diperlukan untuk mempermudah proses pembuatan karya.",
+      "Bahan utama habis pakai seperti cat dan kertas.",
+      "Unsur nonfisik atau prinsip penataan komposisi.",
+      "Jenis apresiasi empatik dan kritik.",
+      "Data identitas karya pada label pameran."
+    ],
+    "answer": 0,
+    "explanation": "Materi menjelaskan bahwa selain kategori alat utama (menggambar, membentuk, mewarnai, dan mencetak), terdapat alat penunjang seperti alat pemotong (gunting/pisau) dan alat pengukur untuk mempermudah pembuatan karya."
+  },
+  {
+    "no": 10,
+    "type": "PG",
+    "text": "Dalam materi Prinsip Seni Rupa Dua Dimensi, 'gradasi' dijelaskan sebagai susunan warna yang didasari pada tingkatan tertentu yang paling sering diterapkan pada mozaik, karikatur, lukisan, dan karya seni rupa lainnya. Mengapa penerapan gradasi dapat membuat karya seni rupa 2 dimensi menjadi lebih hidup?",
+    "options": [
+      "Karena peralihan tingkatan warna menciptakan kehalusan transisi, kedalaman, dan variasi visual yang tidak kaku.",
+      "Karena gradasi menghapus seluruh perbedaan warna menjadi satu titik hitam.",
+      "Karena gradasi mengubah lukisan datar menjadi patung tiga dimensi.",
+      "Karena gradasi hanya dapat diterapkan pada karya yang tidak memiliki warna.",
+      "Karena gradasi menggantikan seluruh unsur garis dan bidang."
+    ],
+    "answer": 0,
+    "explanation": "Sesuai materi, gradasi adalah susunan warna berdasarkan tingkatan tertentu (sering dipakai pada mozaik, karikatur, lukisan) yang membuat karya seni menjadi lebih hidup."
+  },
+  {
+    "no": 11,
+    "type": "PG",
+    "text": "Dalam prinsip seni rupa dua dimensi menurut materi (Saptawati & Mahmud), 'penekanan' adalah prinsip yang mendasari perbedaan dari dua unsur karya seni yang berlawanan dan saling berdekatan melalui perbedaan mencolok pada bentuk, warna, dan ukuran. Fungsi utama prinsip penekanan tersebut adalah...",
+    "options": [
+      "Membuat karya seni tidak monoton dan terlihat lebih menarik dengan menonjolkan perbedaan unsur yang saling berdekatan.",
+      "Menyamakan seluruh bentuk, warna, dan ukuran agar tidak ada bagian yang menonjol.",
+      "Menghilangkan hubungan antar-unsur sehingga karya terpecah tanpa kesatuan.",
+      "Mengganti fungsi komposisi dalam menata formasi unsur rupa.",
+      "Membatasi karya hanya pada satu garis horizontal saja."
+    ],
+    "answer": 0,
+    "explanation": "Materi menjelaskan bahwa penekanan didasari perbedaan dua unsur berlawanan yang saling berdekatan (bentuk, warna, ukuran) agar karya tidak monoton dan lebih menarik."
+  },
+  {
+    "no": 12,
+    "type": "PG",
+    "text": "Dalam materi prinsip seni rupa dua dimensi, 'proporsi' mengacu pada keteraturan dan kesesuaian dari wujud karya yang diciptakan, misalnya menyesuaikan ukuran organ tubuh saat menggambar manusia. Jika seorang siswa menggambar tokoh manusia dengan kepala terlalu raksasa dibanding tubuh dan kakinya tanpa tujuan stilasi/karikatur tertentu, maka yang kurang tepat pada gambar tersebut adalah...",
+    "options": [
+      "Proporsi (kesesuaian dan keteraturan perbandingan ukuran antarbagian wujud objek).",
+      "Keseimbangan simetris pada bingkai pameran.",
+      "Bahan habis pakai berupa kertas gambar.",
+      "Data tahun pembuatan karya.",
+      "Jenis apresiasi pasif."
+    ],
+    "answer": 0,
+    "explanation": "Proporsi mengacu pada keteraturan dan kesesuaian wujud/perbandingan ukuran bagian-bagian objek, seperti perbandingan ukuran organ tubuh manusia saat menggambar."
+  },
+  {
+    "no": 13,
+    "type": "PG",
+    "text": "Perhatikan macam-macam teknik seni rupa dua dimensi pada materi! Jika seorang perupa menutup objek gambar menggunakan satu warna sehingga hanya tampak bentuk globalnya (siluet), teknik yang digunakan adalah...",
+    "visualSvg": `<svg viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="420" height="160" fill="#f8fafc"/>
+      <rect x="90" y="24" width="240" height="112" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+      <circle cx="210" cy="58" r="14" fill="#0f172a"/>
+      <path d="M182 118 Q186 78 210 78 Q234 78 238 118 Z" fill="#0f172a"/>
+    </svg>`,
+    "caption": "Ilustrasi 6: Penutupan wujud objek dengan satu warna sehingga tampak siluet globalnya.",
+    "options": [
+      "Teknik blok",
+      "Teknik dusel",
+      "Teknik aquarel",
+      "Teknik semprot (air brush)",
+      "Teknik pointilis"
+    ],
+    "answer": 0,
+    "explanation": "Sesuai materi, teknik blok adalah cara menggambar dengan menutup objek gambar menggunakan satu warna sehingga hanya tampak bentuk globalnya (siluet)."
+  },
+  {
+    "no": 14,
+    "type": "PG",
+    "text": "Dalam materi teknik seni rupa dua dimensi, teknik dusel dilakukan dengan menggoreskan pensil gambar dalam posisi miring (rebah) untuk menentukan gelap-terang, lalu disapu menggunakan kertas, kain, atau tangan. Perbedaan utama teknik dusel dan teknik arsir pada materi adalah...",
+    "options": [
+      "Teknik dusel menggoreskan pensil miring lalu menyapunya dengan kertas/kain/tangan untuk gelap-terang, sedangkan teknik arsir menggunakan garis-garis sejajar atau menyilang.",
+      "Teknik dusel selalu memakai tinta cetak dan rol, sedangkan teknik arsir memakai cat air encer.",
+      "Teknik dusel tidak menggunakan pensil sama sekali, sedangkan teknik arsir selalu menyapu dengan kain.",
+      "Teknik arsir hanya digunakan untuk menempelkan potongan kain di atas kanvas.",
+      "Teknik dusel hanya berlaku pada karya tiga dimensi berongga."
+    ],
+    "answer": 0,
+    "explanation": "Materi membedakan teknik arsir (garis-garis sejajar atau menyilang untuk gelap-terang) dan teknik dusel (pensil miring/rebah yang disapu dengan kertas, kain, atau tangan untuk gelap-terang)."
+  },
+  {
+    "no": 15,
+    "type": "PG",
+    "text": "Pada materi teknik seni rupa dua dimensi, teknik aquarel menggunakan cat berbahan air (cat air) dengan sapuan warna tipis sehingga hasilnya transparan/tembus pandang, sedangkan teknik plakat menggunakan bahan cat yang pekat (seperti cat poster, akrilik, atau cat minyak) dengan sapuan tebal dan rata sehingga hasilnya...",
+    "options": [
+      "Pekat dan menutup permukaan.",
+      "Transparan dan tembus pandang seperti kaca.",
+      "Terbentuk dari titik-titik terpisah tanpa sapuan.",
+      "Hanya berupa garis lurus tanpa warna.",
+      "Selalu disemprotkan dengan alat air brush."
+    ],
+    "answer": 0,
+    "explanation": "Sesuai materi, teknik plakat menggunakan bahan cat yang pekat (cat poster, akrilik, cat minyak) dengan sapuan tebal dan rata sehingga hasilnya pekat dan menutup."
+  },
+  {
+    "no": 16,
+    "type": "PG",
+    "text": "Saat melakukan analisis unsur seni rupa 2 dimensi pada sebuah karya lukisan, seorang siswa mengkaji bagaimana garis, bidang/bentuk, gelap-terang, warna, dan tekstur disusun oleh perupa. Langkah analisis yang paling tepat agar hasil analisis unsur tidak sekadar berupa daftar istilah adalah...",
+    "options": [
+      "Menghubungkan pengolahan setiap unsur rupa dengan prinsip penataan serta kesan visual/suasana yang muncul pada karya.",
+      "Menghapus unsur warna dan tekstur agar analisis lebih singkat.",
+      "Menilai karya hanya dari jumlah bahan yang tersisa di meja.",
+      "Mengabaikan perbedaan antara tekstur asli dan tekstur semu.",
+      "Menyamakan seluruh karya lukisan dengan karya cetak sablon."
+    ],
+    "answer": 0,
+    "explanation": "Menganalisis unsur seni rupa 2 dimensi berarti menguraikan unsur-unsur fisik (garis, raut/bidang & bentuk, ruang, tekstur, gelap-terang, warna) dan menelaah bagaimana pengolahannya membentuk komposisi serta kesan visual karya."
+  },
+  {
+    "no": 17,
+    "type": "PG",
+    "text": "Menurut materi Apresiasi Seni Rupa, kata 'apresiasi' secara etimologis berasal dari bahasa Latin 'Apreciatio' yang berarti menghargai, sedangkan kata 'seni' secara etimologis berasal dari bahasa Sansekerta 'Sani' yang berarti pemujaan, persembahan, dan pelayanan. Secara mendalam, apresiasi seni adalah...",
+    "options": [
+      "Proses penghayatan atau pengamatan serta penilaian terhadap karya seni mulai dari mengenali, memberi nilai, sampai menghargai karya seni dan pembuatnya.",
+      "Tindakan membeli karya seni dengan harga semurah mungkin untuk dijual kembali.",
+      "Kebiasaan menilai karya seni tanpa mengenali maupun menghayati isi karyanya.",
+      "Upaya membatasi penghargaan hanya pada karya luar negeri saja.",
+      "Proses mencetak ulang karya seni secara massal tanpa izin."
+    ],
+    "answer": 0,
+    "explanation": "Materi menjelaskan apresiasi seni sebagai proses penghayatan/mengamati dan penghargaan pada karya seni serta pembuatnya—mulai dari mengenali, memberi nilai, sampai menghargai karya seni."
+  },
+  {
+    "no": 18,
+    "type": "PG",
+    "text": "Dalam materi Fungsi Apresiasi Seni, salah satu fungsinya adalah membangun hubungan timbal-balik yang positif antara pembuat seni dengan penikmat seni, di samping meningkatkan rasa cinta terhadap karya anak bangsa dan kepedulian terhadap sesama. Contoh nyata fungsi hubungan timbal-balik tersebut adalah...",
+    "options": [
+      "Penikmat seni memberikan tanggapan, penghargaan, dan masukan yang membangun kepada seniman atas karya yang dipamerkan.",
+      "Penikmat seni mengabaikan karya dan langsung meninggalkan ruang pameran tanpa melihat.",
+      "Seniman melarang penikmat seni untuk memahami atau merasakan makna karyanya.",
+      "Penikmat seni memaksa seniman mengubah seluruh gaya berkaryanya secara sepihak.",
+      "Karya seni disembunyikan agar tidak pernah dilihat masyarakat."
+    ],
+    "answer": 0,
+    "explanation": "Materi menyebutkan salah satu fungsi apresiasi adalah membangun hubungan timbal-balik yang positif antara pembuat seni dan penikmat seni, serta sarana penilaian, edukasi, empati, dan mengasah kreativitas."
+  },
+  {
+    "no": 19,
+    "type": "PG",
+    "text": "Salah satu manfaat apresiasi seni pada materi adalah 'meningkatkan dan mengembangkan suatu karya seni menjadi lebih baik di masa mendatang', selain memahami karya dari berbagai sisi, menjadi sarana edukasi/hiburan/empati, serta menumbuhkan rasa kecintaan terhadap karya seni dan sesama manusia. Manfaat tersebut dapat terwujud karena...",
+    "options": [
+      "Penghargaan, pemahaman, dan evaluasi yang diberikan melalui apresiasi menjadi umpan balik dan inspirasi bagi pengembangan karya berikutnya.",
+      "Apresiasi membuat seluruh karya seni tidak perlu dikembangkan lagi.",
+      "Apresiasi hanya menilai satu sisi saja tanpa memperhatikan konteks.",
+      "Apresiasi menghapus rasa empati antarmanusia.",
+      "Apresiasi membatasi kreativitas pembuat karya."
+    ],
+    "answer": 0,
+    "explanation": "Pemahaman, empati, dan penilaian dalam apresiasi membantu karya seni terus berkembang dan menjadi lebih baik di masa mendatang."
+  },
+  {
+    "no": 20,
+    "type": "PG",
+    "text": "Secara umum, materi Tujuan Apresiasi Seni menyatakan bahwa apresiasi bertujuan mengedukasi masyarakat agar mengetahui apa, bagaimana, dan alasan suatu karya seni diciptakan, dengan tiga tujuan khusus: mengembangkan nilai estetika, mengembangkan daya kreasi, dan...",
+    "options": [
+      "Menyempurnakan (sebagai 'penyempurna' dari karya-karya seni itu sendiri).",
+      "Menghapuskan unsur dan prinsip seni rupa.",
+      "Membatasi masyarakat agar tidak peka terhadap keindahan.",
+      "Mengurangi kreativitas penikmat seni.",
+      "Menggantikan seluruh fungsi pameran."
+    ],
+    "answer": 0,
+    "explanation": "Materi Tujuan Apresiasi Seni mencantumkan tiga poin utama: (01) Mengembangkan nilai estetika karya seni, (02) Mengembangkan daya kreasi, dan (03) Menyempurnakan."
+  },
+  {
+    "no": 21,
+    "type": "PG",
+    "text": "Berdasarkan materi Jenis Apresiasi Seni, apresiasi empatik adalah menilai atau menghargai karya seni yang dapat ditangkap sebatas indrawi saja, sedangkan apresiasi estetis melibatkan pengamatan dan penghayatan yang mendalam. Jika seorang siswa mengamati karya dan menuliskan klasifikasi, deskripsi, analisis, tafsiran, evaluasi, serta menyimpulkan hasil penilaiannya secara langsung, jenis apresiasi yang ia lakukan adalah...",
+    "options": [
+      "Apresiasi kritik",
+      "Apresiasi empatik sebatas indrawi",
+      "Apresiasi pasif awam",
+      "Apresiasi tanpa pengamatan",
+      "Apresiasi mekanis"
+    ],
+    "answer": 0,
+    "explanation": "Sesuai materi, apresiasi kritik melibatkan klasifikasi, deskripsi, analisis, tafsiran, dan evaluasi serta menyimpulkan hasil penilaian/penghargaannya melalui pengamatan langsung dan nyata."
+  },
+  {
+    "no": 22,
+    "type": "PG",
+    "text": "Seorang pengunjung pameran melihat lukisan dan langsung meresponsnya sebatas tangkapan indra penglihatan secara spontan tanpa analisis mendalam. Berdasarkan materi Jenis Apresiasi Seni, respon tersebut termasuk ke dalam...",
+    "options": [
+      "Apresiasi empatik (menilai atau menghargai karya yang dapat ditangkap sebatas indrawi saja).",
+      "Apresiasi kritik (yang memuat klasifikasi, deskripsi, analisis, tafsiran, dan evaluasi).",
+      "Apresiasi aktif setelah penilaian mendalam.",
+      "Teknik berkarya plakat dan aquarel.",
+      "Unsur nonfisik seni rupa."
+    ],
+    "answer": 0,
+    "explanation": "Pada materi APRESIASI.pdf bagian Jenis Apresiasi Seni, apresiasi empatik didefinisikan sebagai menilai atau menghargai suatu karya seni yang dapat ditangkap dengan sebatas indrawi saja."
+  },
+  {
+    "no": 23,
+    "type": "PG",
+    "text": "Menurut Brent G. Wilson dalam buku Evaluation of Learning in Art Education (pada materi Konteks Utama Apresiasi Seni), apresiasi memiliki tiga konteks utama, yaitu Feeling (perasaan tentang keindahan), Valuing (penilaian karya seni), dan Emphatizing. Makna Emphatizing pada konteks tersebut adalah...",
+    "options": [
+      "Berkaitan dengan penghormatan atau penghargaan terhadap dunia seni dan profesi seperti pelukis, pepatung, pemahat, pegrafis, pedesain, pekria, dan lain-lain.",
+      "Hanya berkaitan dengan harga jual karya di pasar bebas.",
+      "Menilai karya tanpa melibatkan perasaan keindahan sama sekali.",
+      "Membatasi apresiasi hanya untuk profesi pelukis saja.",
+      "Menghapuskan aspek penilaian terhadap karya seni."
+    ],
+    "answer": 0,
+    "explanation": "Sesuai materi (Brent G. Wilson), Emphatizing berkaitan dengan penghormatan atau penghargaan terhadap dunia seni dan profesi seperti pelukis, pepatung, pemahat, pegrafis, pedesain, pekria, dan lainnya."
+  },
+  {
+    "no": 24,
+    "type": "PG",
+    "text": "Pada materi Konteks Utama Apresiasi Seni, dijelaskan bahwa siapa saja dapat melakukan apresiasi seni rupa, dan apresiasi dibedakan menjadi dua tipe: apresiasi pasif dan apresiasi aktif. Orang yang masih awam terhadap seni namun memiliki minat yang baik terhadap karya seni termasuk pelaku...",
+    "options": [
+      "Apresiasi pasif",
+      "Apresiasi aktif",
+      "Apresiasi kritik",
+      "Teknik cetak grafis",
+      "Unsur ruang semu"
+    ],
+    "answer": 0,
+    "explanation": "Sesuai materi, apresiasi pasif pelakunya adalah orang yang masih awam terhadap seni namun memiliki minat yang baik terhadap suatu karya seni, sedangkan apresiasi aktif muncul setelah seseorang menilai suatu karya seni."
+  },
+  {
+    "no": 25,
+    "type": "PG",
+    "text": "Perhatikan contoh pada materi APRESIASI.pdf: seorang penikmat seni diundang ke pameran, mengamati karya-karya yang dipamerkan, lalu memberi penilaian dari sudut pandangnya bahwa karya sudah baik dan detailnya menarik namun kurang warna, dan menyampaikannya kepada teman-teman serta seniman. Sikap penikmat seni tersebut menggambarkan...",
+    "options": [
+      "Pemberian penilaian secara terbuka dan konstruktif dari sudut pandang pengamat setelah mengamati karya dalam konteks pameran.",
+      "Apresiasi pasif yang sama sekali tidak berminat melihat karya seni.",
+      "Penolakan terhadap seluruh karya karena tidak memiliki judul.",
+      "Penggunaan teknik aquarel pada bidang tiga dimensi.",
+      "Penghapusan data identitas karya."
+    ],
+    "answer": 0,
+    "explanation": "Contoh di materi menunjukkan penikmat yang hadir karena minat/mengenal karya, mengamati detailnya, lalu menyampaikan penilaiannya dari sudut pandangnya kepada sesama dan seniman."
+  },
+  {
+    "no": 26,
+    "type": "PG",
+    "text": "Dalam Lembar Kerja Peserta Didik (LKPD) Praktik Apresiasi Karya Seni Rupa pada materi, bagian 'Uraian Apresiasi' meminta peserta didik mengisi bahan yang digunakan untuk berkarya, teknik pembuatan, tema karya, aspek visual (objek utama dan suasana yang dirasakan), analisa komposisi, serta pendapat tentang...",
+    "options": [
+      "Pesan yang ingin disampaikan oleh pembuat karya kepada audiens.",
+      "Jumlah pengunjung pameran selama sepuluh tahun terakhir.",
+      "Harga sewa gedung pameran per jam.",
+      "Suhu ruangan penyimpanan di gudang.",
+      "Ukuran bingkai milik seniman lain."
+    ],
+    "answer": 0,
+    "explanation": "Pada LKPD Praktik Apresiasi Karya Seni Rupa di materi, bagian akhir uraian apresiasi menanyakan pendapat mengenai pesan yang ingin disampaikan pembuat karya kepada audiens."
+  },
+  {
+    "no": 27,
+    "type": "PG",
+    "text": "Perhatikan format Data Karya pada LKPD di materi APRESIASI.pdf berikut! Komponen yang termasuk dalam bagian 'Data Karya' pada format tersebut adalah...",
+    "visualSvg": `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="420" height="155" fill="#f1f5f9"/>
+      <rect x="38" y="16" width="344" height="123" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+      <text x="56" y="40" font-size="11.5" fill="#0f172a" font-weight="bold">DATA KARYA (LKPD Praktik Apresiasi)</text>
+      <text x="56" y="62" font-size="11" fill="#334155">• Judul</text>
+      <text x="56" y="82" font-size="11" fill="#334155">• Bahan yang digunakan</text>
+      <text x="225" y="62" font-size="11" fill="#334155">• Ukuran</text>
+      <text x="225" y="82" font-size="11" fill="#334155">• Tahun pembuatan</text>
+      <text x="56" y="114" font-size="10.5" fill="#64748b" font-style="italic">(Diikuti Uraian Apresiasi: bahan, teknik, tema, aspek visual, komposisi, pesan)</text>
+    </svg>`,
+    "caption": "Ilustrasi 7: Format Data Karya pada LKPD Praktik Apresiasi Karya Seni Rupa.",
+    "options": [
+      "Judul, bahan yang digunakan, ukuran, dan tahun pembuatan.",
+      "Analisis komposisi, suasana hati penonton, dan harga lelang.",
+      "Teknik dusel, warna Brewster, dan arah mata angin.",
+      "Nama kurator museum, jumlah kursi, dan warna karpet.",
+      "Pesan moral cerita rakyat dan nilai mata uang."
+    ],
+    "answer": 0,
+    "explanation": "Pada LKPD di materi, bagian Data Karya terdiri atas: Judul, Bahan yang digunakan, Ukuran, dan Tahun pembuatan."
+  },
+  {
+    "no": 28,
+    "type": "PGK",
+    "text": "Seni rupa dua dimensi memiliki pengertian, contoh, serta unsur fisik dan nonfisik yang diolah perupa. Pilihlah <strong>TIGA pernyataan yang benar</strong> berdasarkan materi Seni Rupa 2 Dimensi!",
+    "options": [
+      "Seni rupa 2 dimensi hanya memiliki dua ukuran/sisi (panjang dan lebar) pada permukaan datar tanpa dimensi ketiga yaitu ruang (z).",
+      "Contoh karya seni rupa 2 dimensi meliputi lukisan, seni grafis, gambar, dan desain komunikasi visual (desain grafis).",
+      "Unsur fisik dapat secara langsung dilihat dan/atau diraba, sedangkan unsur nonfisik merupakan prinsip atau kaidah umum penempatan unsur fisik.",
+      "Seni rupa 2 dimensi memiliki kedalaman fisik nyata yang sama persis dengan patung tiga dimensi.",
+      "Unsur nonfisik pada seni rupa 2 dimensi meliputi cat, kanvas, kuas, dan kertas."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Pernyataan 1, 2, dan 3 sesuai dengan materi SENI.pdf. Unsur nonfisik adalah prinsip seni, sedangkan bahan/alat termasuk unsur fisik/material."
+  },
+  {
+    "no": 29,
+    "type": "PGK",
+    "text": "Bahan dan alat berkarya seni rupa 2 dimensi memiliki ragam fungsi dan sifat. Pilihlah <strong>TIGA pernyataan yang benar</strong> sesuai materi!",
+    "options": [
+      "Bahan berkarya adalah material habis pakai yang dapat berupa bahan utama (medium) maupun bahan penunjang (seperti spanram pada lukisan kanvas).",
+      "Berdasarkan sumber dan pengolahannya, bahan dapat dibedakan menjadi bahan alami dan bahan sintetis, serta berdasarkan sifatnya seperti lunak, keras, cair, dan padat.",
+      "Komputer merupakan alat bantu yang dapat mengasistensi berkarya, namun kepekaan rasa seni (sense of art) tetap dimiliki oleh manusia.",
+      "Spanram adalah jenis cat cair transparan yang digunakan untuk menggambar di atas kertas HVS.",
+      "Alat pemotong dan alat pengukur tidak boleh digunakan dalam proses berkarya seni rupa."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Pernyataan 1, 2, dan 3 sesuai dengan bagian Medium/Bahan dan Alat Berkarya pada SENI.pdf."
+  },
+  {
+    "no": 30,
+    "type": "PGK",
+    "text": "Prinsip dan teknik seni rupa 2 dimensi membantu perupa mewujudkan komposisi dan karakter visual karya. Pilihlah <strong>TIGA pernyataan yang benar</strong> berdasarkan materi!",
+    "options": [
+      "Prinsip seni rupa 2 dimensi antara lain kesatuan, keselarasan/harmoni, penekanan, irama, gradasi, proporsi, komposisi, dan keseimbangan.",
+      "Teknik aquarel menghasilkan sapuan cat air yang tipis dan transparan/tembus pandang, sedangkan teknik plakat menghasilkan sapuan cat pekat yang tebal dan menutup.",
+      "Teknik pointilis membentuk objek dengan cara dititik-titikkan, sedangkan teknik blok menutup objek dengan satu warna sehingga tampak siluet globalnya.",
+      "Teknik dusel selalu menggunakan cat poster tebal yang disemprotkan dengan kompresor.",
+      "Gradasi pada materi merupakan jenis apresiasi yang hanya menilai warna sekunder."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Pernyataan 1, 2, dan 3 tepat sesuai daftar prinsip dan macam-macam teknik pada SENI.pdf."
+  },
+  {
+    "no": 31,
+    "type": "PGK",
+    "text": "Apresiasi seni memiliki pengertian, fungsi, manfaat, dan tujuan yang saling mendukung. Pilihlah <strong>TIGA pernyataan yang benar</strong> sesuai materi APRESIASI.pdf!",
+    "options": [
+      "Secara etimologis, apresiasi berasal dari bahasa Latin 'Apreciatio' (menghargai) dan seni dari bahasa Sansekerta 'Sani' (pemujaan, persembahan, dan pelayanan).",
+      "Fungsi apresiasi mencakup sarana penilaian, edukasi, empati, menghormati/menghargai, mengasah kreativitas, meningkatkan cinta karya anak bangsa, serta membangun hubungan timbal-balik positif.",
+      "Tujuan apresiasi antara lain mengedukasi masyarakat tentang apa, bagaimana, dan alasan karya diciptakan serta mengembangkan nilai estetika, daya kreasi, dan menyempurnakan.",
+      "Apresiasi seni hanya boleh dilakukan oleh pihak yang memiliki gelar akademik di bidang seni.",
+      "Manfaat apresiasi adalah menghilangkan rasa empati dan kepedulian terhadap sesama."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Pernyataan 1, 2, dan 3 sesuai dengan materi APRESIASI.pdf."
+  },
+  {
+    "no": 32,
+    "type": "PGK",
+    "text": "Jenis, konteks utama, dan tipe apresiasi membantu memahami cara seseorang menanggapi karya seni. Pilihlah <strong>TIGA pernyataan yang benar</strong> berdasarkan materi APRESIASI.pdf!",
+    "options": [
+      "Jenis apresiasi pada materi meliputi apresiasi empatik (sebatas indrawi), apresiasi estetis (pengamatan dan penghayatan mendalam), dan apresiasi kritik (klasifikasi, deskripsi, analisis, tafsiran, evaluasi, dan kesimpulan penilaian).",
+      "Menurut Brent G. Wilson, tiga konteks utama apresiasi adalah Feeling (perasaan keindahan), Valuing (penilaian karya), dan Emphatizing (penghormatan/penghargaan terhadap dunia seni dan profesi).",
+      "Tipe apresiasi dibedakan menjadi apresiasi pasif (awam terhadap seni namun berminat baik) dan apresiasi aktif (muncul setelah menilai suatu karya seni).",
+      "Apresiasi pasif hanya dilakukan oleh orang yang membenci karya seni.",
+      "Apresiasi kritik tidak melibatkan tahapan deskripsi, analisis, tafsiran, dan evaluasi."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Pernyataan 1, 2, dan 3 sesuai dengan bagian Jenis Apresiasi Seni dan Konteks Utama Apresiasi Seni pada APRESIASI.pdf."
+  },
+  {
+    "no": 33,
+    "type": "TF",
+    "text": "Evaluasilah pernyataan berikut berdasarkan materi Pengertian, Unsur, serta Bahan dan Alat Seni Rupa 2 Dimensi. Tentukan apakah setiap pernyataan <strong>Benar</strong> atau <strong>Salah</strong>!",
+    "statements": [
+      {
+        "text": "Seni rupa 2 dimensi hanya memiliki ukuran panjang dan lebar pada bidang datar tanpa dimensi ketiga yaitu ruang (z).",
+        "correct": true
+      },
+      {
+        "text": "Menurut teori warna Brewster pada materi, seluruh warna berasal dari tiga warna pokok yaitu merah, kuning, dan hijau.",
+        "correct": false
+      },
+      {
+        "text": "Pada lukisan kanvas, kayu pembentang kanvas disebut spanram (stretch board) dan berfungsi sebagai bahan penunjang.",
+        "correct": true
+      }
+    ],
+    "explanation": "Pernyataan 1 Benar. Pernyataan 2 Salah (tiga warna pokok/primer menurut teori Brewster adalah merah, kuning, dan biru). Pernyataan 3 Benar."
+  },
+  {
+    "no": 34,
+    "type": "TF",
+    "text": "Evaluasilah pernyataan berikut berdasarkan materi Prinsip dan Teknik Seni Rupa 2 Dimensi. Tentukan apakah setiap pernyataan <strong>Benar</strong> atau <strong>Salah</strong>!",
+    "statements": [
+      {
+        "text": "Teknik aquarel menggunakan cat berbahan air dengan sapuan tipis sehingga hasilnya transparan atau tembus pandang.",
+        "correct": true
+      },
+      {
+        "text": "Teknik blok menutup objek gambar menggunakan satu warna sehingga hanya tampak bentuk globalnya (siluet).",
+        "correct": true
+      },
+      {
+        "text": "Teknik plakat menggunakan cat yang sangat encer dan transparan agar warna dasar kertas selalu tampak jelas.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pernyataan 1 Benar. Pernyataan 2 Benar. Pernyataan 3 Salah (teknik plakat menggunakan bahan cat yang pekat dengan sapuan tebal dan rata sehingga hasilnya pekat dan menutup)."
+  },
+  {
+    "no": 35,
+    "type": "TF",
+    "text": "Evaluasilah pernyataan berikut terkait Analisis Unsur Seni Rupa 2 Dimensi. Tentukan apakah setiap pernyataan <strong>Benar</strong> atau <strong>Salah</strong>!",
+    "statements": [
+      {
+        "text": "Ruang dalam karya seni rupa 2 dimensi dapat dihadirkan melalui perbedaan intensitas gelap-terang, warna, dan teknik menggambar perspektif untuk menciptakan ruang semu.",
+        "correct": true
+      },
+      {
+        "text": "Tekstur asli memiliki perbedaan ketinggian permukaan nyata yang dapat diraba (seperti cat timbul), sedangkan tekstur semu merupakan kesan permukaan yang direka.",
+        "correct": true
+      },
+      {
+        "text": "Dalam menganalisis unsur rupa, gelap-terang tidak berkaitan sama sekali dengan bagian yang terkena atau kurang terkena cahaya.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pernyataan 1 Benar. Pernyataan 2 Benar. Pernyataan 3 Salah (gelap-terang justru merepresentasikan perbedaan intensitas cahaya yang jatuh pada permukaan benda)."
+  },
+  {
+    "no": 36,
+    "type": "TF",
+    "text": "Evaluasilah pernyataan berikut berdasarkan materi Pengertian, Fungsi, Manfaat, dan Tujuan Apresiasi Seni. Tentukan apakah setiap pernyataan <strong>Benar</strong> atau <strong>Salah</strong>!",
+    "statements": [
+      {
+        "text": "Secara etimologis, 'Apresiasi' berasal dari bahasa Latin yang berarti menghargai.",
+        "correct": true
+      },
+      {
+        "text": "Salah satu fungsi apresiasi seni adalah membangun hubungan timbal-balik yang positif antara pembuat seni dan penikmat seni.",
+        "correct": true
+      },
+      {
+        "text": "Tujuan apresiasi seni adalah membuat masyarakat tidak perlu mengetahui alasan suatu karya seni diciptakan.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pernyataan 1 Benar. Pernyataan 2 Benar. Pernyataan 3 Salah (tujuan apresiasi antara lain mengedukasi masyarakat agar mengetahui apa, bagaimana, dan alasan karya diciptakan)."
+  },
+  {
+    "no": 37,
+    "type": "TF",
+    "text": "Evaluasilah pernyataan berikut berdasarkan materi Jenis, Konteks Utama, Tipe Apresiasi, dan Data Karya. Tentukan apakah setiap pernyataan <strong>Benar</strong> atau <strong>Salah</strong>!",
+    "statements": [
+      {
+        "text": "Tiga konteks utama apresiasi menurut Brent G. Wilson adalah Feeling, Valuing, dan Emphatizing.",
+        "correct": true
+      },
+      {
+        "text": "Apresiasi pasif dilakukan oleh orang yang masih awam terhadap seni namun memiliki minat yang baik terhadap karya seni.",
+        "correct": true
+      },
+      {
+        "text": "Apresiasi kritik hanya berupa tanggapan emosional sesaat tanpa klasifikasi, deskripsi, analisis, tafsiran, dan evaluasi.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pernyataan 1 Benar. Pernyataan 2 Benar. Pernyataan 3 Salah (apresiasi kritik mencakup klasifikasi, deskripsi, analisis, tafsiran, evaluasi, dan penyimpulan penilaian)."
+  },
+  {
+    "no": 38,
+    "type": "ESSAY",
+    "text": "Perhatikan ilustrasi karya seni rupa 2 dimensi berikut! Jika kamu diminta membuat karya serupa di kelas XI, jelaskan: (1) alasan karya ini tergolong 2 dimensi serta pemilihan bahan utama, bahan penunjang, dan alat; (2) pengolahan unsur fisik (seperti garis, raut/bidang & bentuk, gelap-terang, warna, tekstur, dan ruang semu) serta prinsip penataannya; dan (3) teknik yang paling sesuai digunakan beserta alasannya!",
+    "visualSvg": `<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyRev" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0284c7"/>
+          <stop offset="100%" stop-color="#bae6fd"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="420" height="115" fill="url(#skyRev)"/>
+      <circle cx="320" cy="46" r="22" fill="#fde047"/>
+      <polygon points="0,115 110,72 220,115" fill="#16a34a"/>
+      <polygon points="165,115 295,66 420,115" fill="#15803d"/>
+      <rect x="0" y="115" width="420" height="65" fill="#0ea5e9"/>
+      <polygon points="130,138 190,138 178,152 142,152" fill="#78350f"/>
+      <line x1="160" y1="138" x2="160" y2="92" stroke="#451a03" stroke-width="2.5"/>
+      <polygon points="160,94 188,124 160,124" fill="#ffffff"/>
+    </svg>`,
+    "caption": "Ilustrasi 8: Kajian esai — karya dua dimensi dengan unsur alam, warna, dan ruang semu.",
+    "rubric": "<strong>Pedoman Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Dimensi, Bahan & Alat (30%):</strong> Menjelaskan batas 2D (panjang x lebar, ruang semu) serta membedakan bahan utama/medium, bahan penunjang, dan alat berkarya.<br>2. <strong>Analisis Unsur & Prinsip (40%):</strong> Menguraikan peran unsur fisik (garis, raut, gelap-terang, warna, tekstur, ruang) dan prinsip penataan (komposisi, keseimbangan, kesatuan, penekanan, irama, gradasi, proporsi).<br>3. <strong>Teknik Berkarya (30%):</strong> Menentukan teknik (misalnya aquarel, plakat, arsir, blok, pointilis, atau cetak) dan mengaitkannya dengan hasil visual yang ingin dicapai."
+  },
+  {
+    "no": 39,
+    "type": "ESSAY",
+    "text": "Saat melakukan praktik apresiasi karya seni rupa 2 dimensi di pameran sekolah, seorang siswa mencatat data karya terlebih dahulu lalu menulis uraian apresiasi. Jelaskan komponen apa saja yang perlu dicatat pada data/identitas karya dan uraian apresiasi (sesuai format LKPD pada materi), serta jelaskan bagaimana analisis unsur visual dan konteks karya membantu penikmat memahami makna karya secara lebih utuh!",
+    "rubric": "<strong>Pedoman Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Data Karya & Uraian Apresiasi (35%):</strong> Menyebutkan data karya (judul, bahan yang digunakan, ukuran, tahun pembuatan) dan komponen uraian apresiasi (bahan, teknik, tema, aspek visual/objek utama & suasana, analisis komposisi, serta pesan karya).<br>2. <strong>Analisis Unsur Visual (35%):</strong> Menjelaskan bagaimana garis, raut, ruang, tekstur, gelap-terang, dan warna membangun tampilan serta suasana karya.<br>3. <strong>Konteks & Pemahaman Makna (30%):</strong> Mengaitkan latar belakang penciptaan/penghayatan dengan ketepatan menafsirkan pesan karya."
+  },
+  {
+    "no": 40,
+    "type": "ESSAY",
+    "text": "Berdasarkan materi APRESIASI.pdf, jelaskan: (1) perbedaan jenis apresiasi empatik, estetis, dan kritik; (2) makna tiga konteks utama apresiasi menurut Brent G. Wilson (Feeling, Valuing, dan Emphatizing); serta (3) perbedaan tipe apresiasi pasif dan apresiasi aktif beserta contoh penerapannya!",
+    "rubric": "<strong>Pedoman Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Empatik, Estetis & Kritik (35%):</strong> Empatik (sebatas indrawi), estetis (pengamatan dan penghayatan mendalam), dan kritik (klasifikasi, deskripsi, analisis, tafsiran, evaluasi, serta menyimpulkan penilaian melalui pengamatan langsung).<br>2. <strong>Konteks Brent G. Wilson (35%):</strong> Feeling (perasaan keindahan), Valuing (penilaian karya seni), dan Emphatizing (penghormatan/penghargaan terhadap dunia seni dan profesi terkait).<br>3. <strong>Pasif vs Aktif (30%):</strong> Pasif (awam terhadap seni namun berminat baik) dan aktif (muncul setelah menilai karya seni), disertai contoh yang relevan."
+  }
+];
+
+let currentIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let raguFlags = new Array(questions.length).fill(false);
+let isSubmitted = false;
+
+// Initialize TF answers structure
+questions.forEach((q, idx) => {
+  if (q.type === "TF") {
+    userAnswers[idx] = new Array(q.statements.length).fill(null);
+  } else if (q.type === "PGK") {
+    userAnswers[idx] = [];
+  }
+});
+
+function isAnswered(idx) {
+  const q = questions[idx];
+  const ans = userAnswers[idx];
+  if (q.type === "PG") return ans !== null;
+  if (q.type === "PGK") return Array.isArray(ans) && ans.length > 0;
+  if (q.type === "TF") return Array.isArray(ans) && ans.every(v => v !== null);
+  if (q.type === "ESSAY") return typeof ans === "string" && ans.trim().length > 0;
+  return false;
+}
+
+function renderQuestion() {
+  const q = questions[currentIndex];
+  const area = document.getElementById("questionArea");
+  const expBox = document.getElementById("explanationBox");
+
+  document.getElementById("qNumberBadge").textContent = `Soal No. ${q.no} / ${questions.length}`;
+
+  let typeLabel = "Pilihan Ganda Biasa (A–E)";
+  if (q.type === "PGK") typeLabel = "Pilihan Ganda Kompleks (Pilih 3 Jawaban)";
+  if (q.type === "TF") typeLabel = "Benar / Salah (Analisis Pernyataan)";
+  if (q.type === "ESSAY") typeLabel = "Uraian / Esai Analisis HOTS";
+  document.getElementById("qTypeBadge").textContent = typeLabel;
+
+  let html = `<div class="q-text">${q.text}</div>`;
+
+  if (q.visualSvg) {
+    html += `
+      <div class="q-visual">
+        ${q.visualSvg}
+        ${q.caption ? `<div class="q-visual-caption">${q.caption}</div>` : ""}
+      </div>
+    `;
+  }
+
+  if (q.type === "PG") {
+    const letters = ["A", "B", "C", "D", "E"];
+    html += `<div class="options-list">`;
+    q.options.forEach((opt, i) => {
+      const selected = userAnswers[currentIndex] === i;
+      let extraClass = selected ? "selected" : "";
+      if (isSubmitted) {
+        if (i === q.answer) extraClass += " correct-review";
+        else if (selected && i !== q.answer) extraClass += " wrong-review";
+      }
+      html += `
+        <div class="option-item ${extraClass}" onclick="selectPG(${i})">
+          <div class="opt-letter">${letters[i]}</div>
+          <div class="opt-content">${opt}</div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  } else if (q.type === "PGK") {
+    html += `<div class="options-list">`;
+    q.options.forEach((opt, i) => {
+      const selected = userAnswers[currentIndex].includes(i);
+      let extraClass = selected ? "selected" : "";
+      if (isSubmitted) {
+        if (q.answers.includes(i)) extraClass += " correct-review";
+        else if (selected && !q.answers.includes(i)) extraClass += " wrong-review";
+      }
+      html += `
+        <div class="option-item ${extraClass}" onclick="togglePGK(${i})">
+          <div class="opt-checkbox">${selected ? "&#10003;" : ""}</div>
+          <div class="opt-content">${opt}</div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  } else if (q.type === "TF") {
+    html += `
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th>Pernyataan Analisis</th>
+            <th>Benar</th>
+            <th>Salah</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+    q.statements.forEach((st, i) => {
+      const val = userAnswers[currentIndex][i];
+      let statusBadge = "";
+      if (isSubmitted) {
+        const isCorrect = val === st.correct;
+        statusBadge = isCorrect
+          ? `<div style="color:#16a34a; font-weight:700; font-size:12px; margin-top:4px;">&#10003; Tepat (${st.correct ? 'Benar' : 'Salah'})</div>`
+          : `<div style="color:#dc2626; font-weight:700; font-size:12px; margin-top:4px;">&#10007; Seharusnya: ${st.correct ? 'Benar' : 'Salah'}</div>`;
+      }
+      html += `
+        <tr>
+          <td>${st.text}${statusBadge}</td>
+          <td class="tf-radio-cell">
+            <button class="tf-btn ${val === true ? 'active-true' : ''}" onclick="setTF(${i}, true)">Benar</button>
+          </td>
+          <td class="tf-radio-cell">
+            <button class="tf-btn ${val === false ? 'active-false' : ''}" onclick="setTF(${i}, false)">Salah</button>
+          </td>
+        </tr>
+      `;
+    });
+    html += `</tbody></table>`;
+  } else if (q.type === "ESSAY") {
+    const val = userAnswers[currentIndex] || "";
+    html += `
+      <textarea class="essay-textarea" placeholder="Tuliskan jawaban analisis lengkap dan sistematis Anda di sini..." oninput="saveEssay(this.value)" ${isSubmitted ? 'readonly' : ''}>${val}</textarea>
+    `;
+  }
+
+  area.innerHTML = html;
+
+  // Explanation / Rubric box
+  if (isSubmitted) {
+    expBox.classList.add("show");
+    if (q.type === "ESSAY") {
+      expBox.innerHTML = q.rubric;
+    } else {
+      expBox.innerHTML = `<strong>Pembahasan:</strong><br>${q.explanation}`;
+    }
+  } else {
+    expBox.classList.remove("show");
+  }
+
+  // Update Navigation Buttons
+  document.getElementById("btnPrev").disabled = currentIndex === 0;
+  const btnRagu = document.getElementById("btnRagu");
+  btnRagu.textContent = raguFlags[currentIndex] ? "Hapus Ragu-ragu" : "Ragu-ragu";
+
+  const btnNext = document.getElementById("btnNext");
+  if (currentIndex === questions.length - 1) {
+    if (!isSubmitted) {
+      btnNext.textContent = "Selesai & Koreksi";
+      btnNext.className = "nav-btn btn-finish";
+      btnNext.onclick = submitExam;
+    } else {
+      btnNext.textContent = "Lihat Ringkasan Skor";
+      btnNext.className = "nav-btn btn-next";
+      btnNext.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  } else {
+    btnNext.textContent = "Selanjutnya";
+    btnNext.className = "nav-btn btn-next";
+    btnNext.onclick = nextQuestion;
+  }
+
+  renderGrid();
+}
+
+function selectPG(optIdx) {
+  if (isSubmitted) return;
+  userAnswers[currentIndex] = optIdx;
+  renderQuestion();
+}
+
+function togglePGK(optIdx) {
+  if (isSubmitted) return;
+  const arr = userAnswers[currentIndex];
+  const pos = arr.indexOf(optIdx);
+  if (pos > -1) arr.splice(pos, 1);
+  else arr.push(optIdx);
+  renderQuestion();
+}
+
+function setTF(stmtIdx, val) {
+  if (isSubmitted) return;
+  userAnswers[currentIndex][stmtIdx] = val;
+  renderQuestion();
+}
+
+function saveEssay(text) {
+  if (isSubmitted) return;
+  userAnswers[currentIndex] = text;
+  renderGrid();
+}
+
+function toggleRagu() {
+  raguFlags[currentIndex] = !raguFlags[currentIndex];
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextQuestion() {
+  if (currentIndex < questions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function jumpTo(idx) {
+  currentIndex = idx;
+  toggleModal(false);
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleModal(open) {
+  const modal = document.getElementById("soalModal");
+  if (open) {
+    renderGrid();
+    modal.classList.add("open");
+  } else {
+    modal.classList.remove("open");
+  }
+}
+
+function renderGrid() {
+  const grid = document.getElementById("gridSoal");
+  let html = "";
+  questions.forEach((q, idx) => {
+    let cls = "grid-item";
+    if (idx === currentIndex) cls += " current";
+    if (raguFlags[idx]) cls += " ragu";
+    else if (isAnswered(idx)) cls += " answered";
+
+    let shortType = "PG";
+    if (q.type === "PGK") shortType = "PGK";
+    if (q.type === "TF") shortType = "B/S";
+    if (q.type === "ESSAY") shortType = "ESAI";
+
+    html += `
+      <button class="${cls}" onclick="jumpTo(${idx})">
+        <span>${q.no}</span>
+        <span class="grid-tag">${shortType}</span>
+      </button>
+    `;
+  });
+  grid.innerHTML = html;
+}
+
+function submitExam() {
+  if (!isSubmitted) {
+    const unanswered = questions.filter((_, i) => !isAnswered(i)).length;
+    if (unanswered > 0) {
+      const ok = confirm(`Masih ada ${unanswered} soal yang belum dijawab lengkap. Yakin ingin menyelesaikan dan mengoreksi ujian?`);
+      if (!ok) return;
+    }
+  }
+  isSubmitted = true;
+  toggleModal(false);
+
+  // Calculate Objective Score (37 questions: 27 PG + 5 PGK + 5 TF)
+  let correctCount = 0;
+  let totalObj = 37;
+
+  questions.forEach((q, idx) => {
+    const ans = userAnswers[idx];
+    if (q.type === "PG") {
+      if (ans === q.answer) correctCount += 1;
+    } else if (q.type === "PGK") {
+      if (Array.isArray(ans) && ans.length === q.answers.length && q.answers.every(a => ans.includes(a))) {
+        correctCount += 1;
+      }
+    } else if (q.type === "TF") {
+      if (Array.isArray(ans) && q.statements.every((st, sIdx) => ans[sIdx] === st.correct)) {
+        correctCount += 1;
+      }
+    }
+  });
+
+  const score = Math.round((correctCount / totalObj) * 100);
+  const summary = document.getElementById("resultSummary");
+  summary.classList.add("show");
+  document.getElementById("scoreDisplay").textContent = `Skor Objektif: ${score} / 100`;
+  document.getElementById("scoreDetail").textContent = `Benar sempurna ${correctCount} dari ${totalObj} soal objektif. Untuk 3 soal Esai (No. 38–40), silakan cocokkan dengan pedoman rubrik pembahasan di bawah tiap soal.`;
+  document.getElementById("btnSubmitModal").style.display = "none";
+
+  currentIndex = 0;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Initial render
+renderQuestion();
+</script>
+</body>
+</html>

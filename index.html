@@ -656,13 +656,17 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-// 40 HOTS Questions Seni Rupa 2 Dimensi & Apresiasi Kelas XI Semester 1 (Kurikulum Merdeka)
-// Disesuaikan dengan materi SENI.pdf & APRESIASI.pdf serta kisi-kisi ASAS 2026 (1-14)
-// 1-27: PG Biasa (A-E)
-// 28-32: PG Kompleks (5 soal)
-// 33-37: Benar/Salah (5 soal)
-// 38-40: Esai (3 soal)
+// Fisher-Yates shuffle helper
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
+// 40 HOTS Questions Seni Rupa 2 Dimensi & Apresiasi Kelas XI Semester 1 (Kurikulum Merdeka)
 const questions = [
   {
     "no": 1,
@@ -1361,6 +1365,27 @@ const questions = [
     "rubric": "<strong>Pedoman Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Empatik, Estetis & Kritik (35%):</strong> Empatik (sebatas indrawi), estetis (pengamatan dan penghayatan mendalam), dan kritik (klasifikasi, deskripsi, analisis, tafsiran, evaluasi, serta menyimpulkan penilaian melalui pengamatan langsung).<br>2. <strong>Konteks Brent G. Wilson (35%):</strong> Feeling (perasaan keindahan), Valuing (penilaian karya seni), dan Emphatizing (penghormatan/penghargaan terhadap dunia seni dan profesi terkait).<br>3. <strong>Pasif vs Aktif (30%):</strong> Pasif (awam terhadap seni namun berminat baik) dan aktif (muncul setelah menilai karya seni), disertai contoh yang relevan."
   }
 ];
+
+// Acak urutan opsi PG & PGK serta pernyataan TF sambil menjaga kunci jawaban tetap akurat
+questions.forEach(q => {
+  if (q.type === "PG") {
+    const indexed = q.options.map((text, origIdx) => ({ text, isCorrect: origIdx === q.answer }));
+    const shuffled = shuffleArray(indexed);
+    q.options = shuffled.map(item => item.text);
+    q.answer = shuffled.findIndex(item => item.isCorrect);
+  } else if (q.type === "PGK") {
+    const correctSet = new Set(q.answers);
+    const indexed = q.options.map((text, origIdx) => ({ text, isCorrect: correctSet.has(origIdx) }));
+    const shuffled = shuffleArray(indexed);
+    q.options = shuffled.map(item => item.text);
+    q.answers = shuffled.reduce((acc, item, idx) => {
+      if (item.isCorrect) acc.push(idx);
+      return acc;
+    }, []);
+  } else if (q.type === "TF") {
+    q.statements = shuffleArray(q.statements);
+  }
+});
 
 let currentIndex = 0;
 let userAnswers = new Array(questions.length).fill(null);

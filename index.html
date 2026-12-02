@@ -1,18 +1,1546 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kuis Sejarah</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Bimasoft - Latihan Soal Geografi XI Gasal 2026</title>
+<style>
+  :root {
+    --primary-blue: #1565c0;
+    --dark-blue: #0d47a1;
+    --light-blue: #e3f2fd;
+    --accent-orange: #f59e0b;
+    --accent-orange-hover: #d97706;
+    --success-green: #16a34a;
+    --danger-red: #dc2626;
+    --bg-gray: #f0f4f8;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    width: 100%;
+    max-width: 900px;
+    background: #ffffff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .btn-daftar {
+    background-color: var(--primary-blue);
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+    box-shadow: 0 2px 5px rgba(21, 101, 192, 0.3);
+  }
+
+  .btn-daftar:hover {
+    background-color: var(--dark-blue);
+  }
+
+  .clock-display {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: #f8fafc;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* Blue Header Banner (Bimasoft Style) */
+  .header-banner {
+    width: 100%;
+    max-width: 900px;
+    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+    color: white;
+    padding: 24px 20px 70px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-banner::after {
+    content: "";
+    position: absolute;
+    bottom: -30px;
+    left: -10%;
+    width: 120%;
+    height: 60px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .avatar-circle {
+    width: 72px;
+    height: 72px;
+    background: #ffffff;
+    border-radius: 50%;
+    margin: 0 auto 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border: 3px solid #90caf9;
+  }
+
+  .avatar-circle svg {
+    width: 44px;
+    height: 44px;
+    fill: #1565c0;
+  }
+
+  .student-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .student-class {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  /* Main Question Card */
+  .main-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 0 16px 40px 16px;
+    margin-top: -48px;
+    z-index: 10;
+  }
+
+  .question-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .q-number-badge {
+    background: var(--primary-blue);
+    color: white;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+
+  .q-type-badge {
+    background: var(--light-blue);
+    color: var(--dark-blue);
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .q-text {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #1e293b;
+    margin-bottom: 20px;
+    text-align: justify;
+  }
+
+  /* Options Styling */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #ffffff;
+  }
+
+  .option-item:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+
+  .option-item.selected {
+    border-color: var(--primary-blue);
+    background: #eff6ff;
+  }
+
+  .option-item.correct-review {
+    border-color: var(--success-green);
+    background: #dcfce7;
+  }
+
+  .option-item.wrong-review {
+    border-color: var(--danger-red);
+    background: #fee2e2;
+  }
+
+  .opt-letter {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-item.selected .opt-letter {
+    background: var(--primary-blue);
+    color: #ffffff;
+  }
+
+  .opt-checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-weight: bold;
+    color: transparent;
+  }
+
+  .option-item.selected .opt-checkbox {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+  }
+
+  .opt-content {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #1e293b;
+  }
+
+  /* True/False Table */
+  .tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .tf-table th, .tf-table td {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .tf-table th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+  }
+
+  .tf-table th:first-child {
+    text-align: left;
+  }
+
+  .tf-radio-cell {
+    text-align: center !important;
+    width: 85px;
+  }
+
+  .tf-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.15s;
+  }
+
+  .tf-btn.active-true {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+  }
+
+  .tf-btn.active-false {
+    background: #475569;
+    color: white;
+    border-color: #475569;
+  }
+
+  /* Essay Box */
+  .essay-textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    resize: vertical;
+    margin-bottom: 16px;
+    outline: none;
+  }
+
+  .essay-textarea:focus {
+    border-color: var(--primary-blue);
+  }
+
+  /* Explanation Box (shown after submit) */
+  .explanation-box {
+    display: none;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #14532d;
+  }
+
+  .explanation-box.show {
+    display: block;
+  }
+
+  /* Bottom Navigation Buttons (Bimasoft Stacked Rounded Pills) */
+  .nav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 340px;
+    width: 100%;
+    margin: 10px auto 0 auto;
+  }
+
+  .nav-btn {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    text-align: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  }
+
+  .nav-btn:active {
+    transform: scale(0.98);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-prev {
+    background-color: var(--primary-blue);
+  }
+
+  .btn-ragu {
+    background-color: var(--accent-orange);
+  }
+
+  .btn-next {
+    background-color: var(--primary-blue);
+  }
+
+  .btn-finish {
+    background-color: var(--success-green);
+  }
+
+  /* Modal Daftar Soal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 20px;
+    padding: 22px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .modal-close {
+    background: #f1f5f9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .grid-soal {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .grid-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .grid-item.answered {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+  }
+
+  .grid-item.ragu {
+    background: var(--accent-orange);
+    color: white;
+    border-color: var(--accent-orange);
+  }
+
+  .grid-item.current {
+    box-shadow: 0 0 0 3px #93c5fd;
+  }
+
+  .grid-tag {
+    font-size: 9px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .legend {
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* Result Banner */
+  .result-summary {
+    display: none;
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .result-summary.show {
+    display: block;
+  }
+
+  .score-big {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary-blue);
+  }
+</style>
 </head>
 <body>
-  <h2>Latihan soal sudah disediakan oleh Bapak Galih, silahkan klik tombol dibawah untuk membukanya. (terimakasih bapak galih ❤️🔥✌️)</h2>
-  
-  <a href="https://antonioportfol.my.canva.site/aplikasi-kuis-sejarah-indonesia" 
-     target="_blank" 
-     rel="noopener noreferrer"
-     onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">
-    Kuis Sejarah
-  </a>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <button class="btn-daftar" onclick="toggleModal(true)">
+      <span>&#9776;</span> Daftar Soal
+    </button>
+    <div class="clock-display" id="liveClock">12:30:00</div>
+  </div>
+
+  <!-- Header Banner -->
+  <div class="header-banner">
+    <div class="avatar-circle">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+      </svg>
+    </div>
+    <div class="student-name">sejarah</div>
+    <div class="student-class">source: materi pdf yg dikirim bapak galih</div>
+  </div>
+
+  <!-- Main Card -->
+  <div class="main-container">
+    <div class="question-card">
+      <div>
+        <!-- Result Summary Banner -->
+        <div class="result-summary" id="resultSummary">
+          <div style="font-weight: 700; color: #1e3a8a; margin-bottom: 4px;">UJIAN SELESAI — MODE PEMBAHASAN AKTIF</div>
+          <div class="score-big" id="scoreDisplay">Skor Objektif: 0 / 100</div>
+          <div style="font-size: 13px; color: #475569; margin-top: 4px;" id="scoreDetail"></div>
+        </div>
+
+        <!-- Question Header -->
+        <div class="q-meta">
+          <span class="q-number-badge" id="qNumberBadge">Soal No. 1 / 40</span>
+          <span class="q-type-badge" id="qTypeBadge">Pilihan Ganda (A-E)</span>
+        </div>
+
+        <!-- Question Body -->
+        <div id="questionArea"></div>
+
+        <!-- Pembahasan -->
+        <div class="explanation-box" id="explanationBox"></div>
+      </div>
+
+      <!-- Bottom Navigation Buttons -->
+      <div class="nav-buttons">
+        <button class="nav-btn btn-prev" id="btnPrev" onclick="prevQuestion()">Sebelumnya</button>
+        <button class="nav-btn btn-ragu" id="btnRagu" onclick="toggleRagu()">Ragu-ragu</button>
+        <button class="nav-btn btn-next" id="btnNext" onclick="nextQuestion()">Selanjutnya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Daftar Soal -->
+  <div class="modal-overlay" id="soalModal" onclick="if(event.target===this) toggleModal(false)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size: 17px; color: #0f172a;">Navigasi Daftar Soal (40 Butir)</h3>
+        <button class="modal-close" onclick="toggleModal(false)">&times;</button>
+      </div>
+      <div class="grid-soal" id="gridSoal"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#1565c0"></i> Sudah Dijawab</span>
+        <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+        <span><i class="dot" style="background:#fff; border:1px solid #cbd5e1"></i> Belum Dijawab</span>
+      </div>
+      <button class="nav-btn btn-finish" style="margin-top: 18px;" id="btnSubmitModal" onclick="submitExam()">Selesai & Koreksi Jawaban</button>
+    </div>
+  </div>
+
+<script>
+// Live Clock
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+  document.getElementById('liveClock').textContent = `${h}:${m}:${s} WIB`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Shuffle helper to randomize answer positions while keeping answer keys accurate
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// 40 C4-C5 HOTS History Questions — Grade 11 Semester 1 (Kurikulum Merdeka)
+// 1-27: PG Biasa (A-E)
+// 28-32: PG Kompleks (5 soal)
+// 33-37: Benar/Salah (5 soal)
+// 38-40: Esai (3 soal)
+
+const questions = [
+  {
+    "no": 1,
+    "type": "PG",
+    "text": "Jatuhnya Konstantinopel ke tangan Turki Utsmani di bawah pimpinan Sultan Muhammad II pada tahun 1453 memutus jalur perdagangan rempah-rempah tradisional yang melintasi Laut Tengah bagi pedagang Eropa. Menganalisis rangkaian sebab-akibat peristiwa tersebut, mengapa kondisi tersebut mendorong bangsa Eropa mencari rute pelayaran samudra langsung ke timur?",
+    "options": [
+      "Penguasaan jalur darat dan Laut Tengah oleh Turki Utsmani menaikkan bea dan harga rempah, sehingga pedagang Eropa berupaya mengakses sumber rempah langsung lewat laut.",
+      "Turki Utsmani melarang seluruh kapal dagang Eropa melayari Samudra Atlantik sehingga Eropa mengalihkan pelayaran ke Kutub Utara.",
+      "Bangsa Eropa sudah menguasai seluruh pelabuhan rempah di Maluku sejak abad ke-13 dan hanya ingin memetakan benua baru.",
+      "Kompas, astrolab, dan kapal karavel baru diciptakan setelah tahun 1453 khusus untuk menghindari pajak pelabuhan di Asia Tenggara.",
+      "Raja-raja Eropa ingin menghentikan perdagangan lada, cengkih, dan pala karena tidak lagi dibutuhkan sebagai bahan pengawet maupun obat."
+    ],
+    "answer": 0,
+    "explanation": "Jatuhnya Konstantinopel (1453) membuat akses dagang ke timur terhambat dan harga rempah melonjak, sehingga bangsa Eropa terdorong mencari jalur laut langsung ke daerah penghasil rempah."
+  },
+  {
+    "no": 2,
+    "type": "PG",
+    "text": "Dalam penjelajahan samudra bangsa Eropa, semboyan 3G (Gold, Glory, Gospel) sering berjalan beriringan. Ketika rombongan pelayaran Magellan tiba di Filipina, para pastor yang ikut dalam pelayaran membaptis penguasa lokal, mendirikan salib, dan membangun gereja. Evaluasi kritis yang tepat mengenai tindakan keagamaan tersebut dalam kerangka 3G adalah...",
+    "options": [
+      "Tindakan tersebut merupakan perwujudan nyata unsur gospel (penyebaran agama Nasrani) yang berjalan seiring motif ekonomi dan kekuasaan politik.",
+      "Tindakan tersebut semata-mata mencerminkan motif gold karena pembaptisan dilakukan untuk menukar rempah dengan perhiasan emas.",
+      "Penyebaran agama pada pelayaran samudra selalu terpisah sepenuhnya dari kepentingan politik dan penguasaan wilayah kerajaan Eropa.",
+      "Pendirian salib dan gereja menunjukkan bahwa ekspedisi tersebut hanya bertujuan melakukan penelitian geografi tanpa ambisi teritorial.",
+      "Unsur gospel hanya muncul setelah VOC didirikan pada tahun 1602 untuk mengatur monopoli perdagangan cengkih."
+    ],
+    "answer": 0,
+    "explanation": "Pembaptisan penduduk/penguasa lokal, pendirian salib, dan pembangunan gereja merupakan manifestasi motif gospel dalam 3G yang kerap berkelindan dengan kepentingan dagang dan politik."
+  },
+  {
+    "no": 3,
+    "type": "PG",
+    "text": "Perhatikan kronologi pelayaran berikut: (1) Bartolomeu Dias mencapai Tanjung Harapan pada 1488; (2) Vasco da Gama tiba di Calicut, India pada 1498; (3) Alfonso de Albuquerque merebut Malaka pada 1511; dan (4) Cornelis de Houtman tiba di Banten pada 1596. Jika dianalisis dari segi posisi strategis dalam jaringan perdagangan rempah, apa makna penguasaan Malaka pada 1511 bagi Portugis?",
+    "options": [
+      "Menguasai simpul jalur perdagangan utama antara Laut Tiongkok Selatan dan Samudra Hindia serta pintu gerbang menuju kepulauan rempah Nusantara.",
+      "Menjadikan Malaka sebagai satu-satunya wilayah penghasil pala dan cengkih terbesar di dunia sekaligus mengakhiri persaingan dengan Spanyol.",
+      "Membuka jalur pelayaran langsung dari Spanyol menuju benua Amerika melalui Selat Malaka tanpa melewati Tanjung Harapan.",
+      "Menghapus kebutuhan Portugis untuk berlayar ke India karena seluruh rempah Asia Selatan diproduksi di Malaka.",
+      "Menandai berakhirnya seluruh pelayaran bangsa Eropa ke Asia Tenggara akibat perlawanan gabungan kerajaan-kerajaan Nusantara."
+    ],
+    "answer": 0,
+    "explanation": "Malaka merupakan pusat perdagangan strategis yang menghubungkan jalur barat dan timur di Asia Tenggara, sehingga penguasaannya pada 1511 memperkuat posisi Portugis dalam jaringan rempah."
+  },
+  {
+    "no": 4,
+    "type": "PG",
+    "text": "Persaingan rute pelayaran antara Portugis dan Spanyol diatur melalui Perjanjian Tordesillas (1494) dan Perjanjian Saragosa (1529). Berdasarkan alur penjelajahan Columbus (1492) dan ekspedisi Magellan–Elcano (1519–1522), bagaimana kedua perjanjian tersebut berkaitan dengan arah pelayaran masing-masing bangsa?",
+    "options": [
+      "Perjanjian Tordesillas dan Saragosa membagi ruang jelajah barat dan timur agar kedua kekuatan Katolik tersebut tidak saling berbenturan saat memperluas wilayah.",
+      "Perjanjian Tordesillas melarang Spanyol berlayar ke barat sedangkan Perjanjian Saragosa melarang Portugis melewati Tanjung Harapan.",
+      "Kedua perjanjian tersebut dibuat untuk membagi monopoli perdagangan rempah antara Belanda dan Inggris setelah 1596.",
+      "Perjanjian Saragosa (1529) menyatakan bahwa seluruh wilayah Amerika dan Asia menjadi milik Portugis secara penuh.",
+      "Pembagian wilayah tersebut membatalkan pelayaran mengelilingi dunia yang diselesaikan oleh Juan Sebastian Elcano."
+    ],
+    "answer": 0,
+    "explanation": "Tordesillas (1494) dan Saragosa (1529) berfungsi membatasi/membagi wilayah jelajah Portugis dan Spanyol guna meredam konflik akibat ekspansi samudra ke barat dan timur."
+  },
+  {
+    "no": 5,
+    "type": "PG",
+    "text": "Pemerintah Belanda memberikan hak oktroi kepada VOC yang didirikan pada 20 Maret 1602, meliputi hak monopoli perdagangan antara Tanjung Harapan dan Selat Magelhaens, mencetak uang, memungut pajak, membentuk tentara, membangun benteng, menyatakan perang, membuat perjanjian, serta mengangkat pegawai dan hakim. Mengapa hak oktroi membuat VOC bertindak layaknya sebuah negara?",
+    "options": [
+      "Karena hak oktroi memadukan kewenangan ekonomi, militer, dan pemerintahan/peradilan sehingga VOC dapat menaklukkan wilayah serta memaksakan perjanjian.",
+      "Karena VOC tidak memiliki dewan direktur dan seluruh keputusannya langsung ditetapkan oleh raja-raja penguasa rempah di Nusantara.",
+      "Karena hak oktroi mewajibkan VOC menyerahkan seluruh hasil panen rakyat kepada pedagang swasta bebas tanpa campur tangan bersenjata.",
+      "Karena hak oktroi hanya berlaku selama satu tahun dan membatasi VOC untuk membangun benteng pertahanan di luar Eropa.",
+      "Karena VOC dilarang memungut pajak maupun memiliki angkatan bersenjata sendiri di wilayah perjanjian."
+    ],
+    "answer": 0,
+    "explanation": "Hak oktroi memberi kewenangan monopoli sekaligus fungsi kenegaraan seperti militer, perjanjian, pajak, mata uang, dan peradilan/pemerintahan di wilayah yang dikuasai."
+  },
+  {
+    "no": 6,
+    "type": "PG",
+    "text": "Pada tahun 1619 Gubernur Jenderal J.P. Coen merebut Jayakarta dan menjadikannya Batavia sebagai pusat kekuasaan VOC. Untuk mempertahankan monopoli dan menekan harga rempah, VOC menjalankan pelayaran hongi dan ekstirpasi. Analisis yang paling tepat mengenai dampak kebijakan tersebut bagi rakyat penghasil rempah adalah...",
+    "options": [
+      "Rakyat kehilangan kebebasan berdagang, tanaman di luar kuota/daerah yang ditetapkan ditebang, dan pendapatan masyarakat tertekan oleh aturan monopoli.",
+      "Petani rempah bebas menjual hasil panen kepada siapa saja dengan harga pasar tertinggi di pelabuhan internasional.",
+      "Pelayaran hongi justru meningkatkan luas kebun rempah rakyat di seluruh kepulauan tanpa pengawasan militer.",
+      "Ekstirpasi dilakukan untuk menanam bibit pala dan cengkih baru di setiap desa guna meningkatkan kesejahteraan petani.",
+      "Kebijakan tersebut memperkuat kedaulatan ekonomi kerajaan-kerajaan lokal dalam menentukan harga ekspor rempah."
+    ],
+    "answer": 0,
+    "explanation": "Pelayaran hongi (patroli bersenjata) dan ekstirpasi (penebangan tanaman rempah untuk mengontrol pasokan/harga) memperkuat monopoli VOC dan merugikan kebebasan ekonomi rakyat."
+  },
+  {
+    "no": 7,
+    "type": "PG",
+    "text": "Meski VOC memiliki armada dan benteng yang kuat, perlawanan Kesultanan Makassar (Gowa) di bawah Sultan Hasanuddin berhasil dipatahkan melalui serangan yang dipimpin Cornelis Speelman pada 1666 dan berujung pada Perjanjian Bongaya (1667). Faktor politik strategis yang paling menentukan kekalahan Gowa dalam kasus tersebut adalah...",
+    "options": [
+      "VOC memanfaatkan persekutuan dengan Arung Palakka dari Bone yang menentang Gowa sehingga kekuatan dan barisan lokal terpecah.",
+      "Sultan Hasanuddin menyerahkan diri tanpa pertempuran karena armada Gowa tidak memiliki benteng pertahanan pesisir.",
+      "Perjanjian Bongaya ditandatangani sebelum Cornelis Speelman tiba di wilayah Sulawesi Selatan pada tahun 1666.",
+      "Pedagang Portugis dan Inggris justru membantu VOC menghancurkan armada Bone demi menguasai monopoli rempah.",
+      "Rakyat Makassar menolak mendukung Sultan Hasanuddin karena pajak perdagangan di Gowa dihapuskan oleh VOC."
+    ],
+    "answer": 0,
+    "explanation": "Strategi politik adu domba/aliansi dengan Arung Palakka (Bone) memecah kekuatan lawan dan membantu VOC mendesak Gowa hingga menyepakati Perjanjian Bongaya (1667)."
+  },
+  {
+    "no": 8,
+    "type": "PG",
+    "text": "Bandingkan dinamika perlawanan terhadap VOC dan pemerintah kolonial berikut: Sultan Agung menyerang Batavia (1628 dan 1629) namun terhambat logistik dan hancurnya lumbung padi; Sultan Ageng Tirtayasa di Banten melemah akibat konflik internal dengan Sultan Haji yang didukung VOC; sedangkan Pangeran Diponegoro (1825–1830) menghadapi taktik benteng stelsel. Pola umum yang dapat ditarik dari ketiga kasus tersebut adalah...",
+    "options": [
+      "Kekuatan kolonial kerap memanfaatkan kelemahan logistik, perpecahan internal/aliansi lawan, dan taktik pengepungan wilayah untuk meredam perlawanan.",
+      "Seluruh perlawanan bersenjata di Nusantara berhasil mengusir pemerintahan kolonial secara permanen sebelum abad ke-19.",
+      "Kegagalan perlawanan selalu disebabkan oleh ketiadaan dukungan rakyat dan ulama sejak awal peperangan.",
+      "Taktik benteng stelsel digunakan oleh Sultan Agung pada tahun 1628 untuk mengepung Batavia dari laut.",
+      "Konflik internal di istana tidak pernah memengaruhi jalannya perlawanan terhadap kekuasaan kolonial."
+    ],
+    "answer": 0,
+    "explanation": "Ketiga perlawanan menunjukkan bagaimana hambatan logistik/lumbung padi, perpecahan internal yang dimanfaatkan kolonial, serta taktik penekanan ruang gerak/benteng memengaruhi jalannya perang."
+  },
+  {
+    "no": 9,
+    "type": "PG",
+    "text": "Raden Mas Said (Pangeran Samber Nyawa) memimpin perlawanan gerilya yang gesit melawan VOC dan Kasunanan. Setelah Perjanjian Giyanti (1755) membagi Mataram menjadi Surakarta dan Yogyakarta, ia tetap melanjutkan perlawanan hingga tercapainya Perjanjian Salatiga (1757) dan menjadi Mangkunegara I. Apa implikasi strategis dari Perjanjian Salatiga (1757) dalam konteks politik lokal saat itu?",
+    "options": [
+      "Perlawanan bersenjata Raden Mas Said berakhir melalui kesepakatan politik yang membentuk kedudukan Mangkunegara I di tengah peta politik Mataram yang telah terpecah.",
+      "Seluruh wilayah Mataram kembali disatukan di bawah satu raja tunggal yang bebas dari pengaruh VOC.",
+      "VOC secara sukarela membubarkan diri pada tahun 1757 akibat kemenangan gerilya Raden Mas Said di Jawa.",
+      "Perjanjian Salatiga menghapuskan seluruh perjanjian sebelumnya termasuk Perjanjian Giyanti tahun 1755.",
+      "Raden Mas Said mengasingkan diri ke luar negeri dan menyerahkan seluruh pasukan gerilyanya kepada pihak Inggris."
+    ],
+    "answer": 0,
+    "explanation": "Perjanjian Salatiga (1757) mengakhiri perjuangan bersenjata Raden Mas Said dengan penetapannya sebagai Mangkunegara I setelah Mataram sebelumnya terbelah lewat Perjanjian Giyanti (1755)."
+  },
+  {
+    "no": 10,
+    "type": "PG",
+    "text": "Perang Diponegoro (1825–1830) berlangsung selama lima tahun dan menghabiskan biaya besar sekitar 20 juta gulden sehingga kas pemerintah kolonial kosong. Jika dihubungkan dengan kebijakan kolonial berikutnya, bagaimana peristiwa tersebut melatarbelakangi lahirnya Tanam Paksa pada 1830?",
+    "options": [
+      "Kas pemerintah kolonial yang terkuras akibat biaya perang mendorong Gubernur Jenderal Van den Bosch menerapkan Tanam Paksa pada 1830 untuk memulihkan keuangan negara.",
+      "Kemenangan Pangeran Diponegoro memaksa pemerintah kolonial menghapuskan seluruh pajak tanah dan kerja wajib di Jawa.",
+      "Biaya perang yang surplus membuat Belanda mengalihkan modal untuk membangun industri modern milik petani desa.",
+      "Tanam Paksa diterapkan pada 1830 untuk menggantikan peran Thomas Stamford Raffles yang baru memerintah Jawa.",
+      "Pemerintah kolonial menerapkan Tanam Paksa agar petani dapat menentukan sendiri jenis tanaman dan harga jualnya."
+    ],
+    "answer": 0,
+    "explanation": "Membengkaknya biaya Perang Diponegoro (sekitar 20 juta gulden) menguras kas kolonial, sehingga Van den Bosch menerapkan Tanam Paksa (1830) untuk mengisi kembali kas negara."
+  },
+  {
+    "no": 11,
+    "type": "PG",
+    "text": "VOC resmi dibubarkan pada 31 Desember 1799 karena korupsi pegawai, utang yang besar, dan biaya perang yang tinggi. Evaluasi yang paling tepat mengenai perubahan status kekuasaan setelah 31 Desember 1799 adalah...",
+    "options": [
+      "Kongsi dagang swasta/berhak oktroi bernama VOC berakhir dan digantikan oleh penguasaan langsung pemerintah kolonial (Belanda dan sempat Inggris) atas wilayah jajahan.",
+      "Seluruh wilayah Nusantara langsung merdeka penuh pada awal 1800 tanpa ada lagi pemerintahan kolonial.",
+      "VOC berubah nama menjadi Heeren XVII dan tetap memerintah Hindia Belanda hingga kemerdekaan Indonesia 1945.",
+      "Pembubaran VOC terjadi karena keuntungannya terlalu besar sehingga tidak lagi membutuhkan modal dari Eropa.",
+      "Pemerintah Inggris memerintah Jawa secara terus-menerus sejak 1799 hingga 1870 tanpa pergantian kekuasaan."
+    ],
+    "answer": 0,
+    "explanation": "Setelah VOC bubar pada akhir 1799 akibat utang, korupsi, dan biaya perang, urusan pemerintahan kolonial beralih ke tangan pemerintah negara (Belanda dan masa transisi Inggris)."
+  },
+  {
+    "no": 12,
+    "type": "PG",
+    "text": "Pada masa pemerintahan Herman Willem Daendels (1808–1811), ia membangun Jalan Raya Pos dari Anyer sampai Panarukan dengan kerja paksa, memusatkan kekuasaan pada gubernur jenderal, menjadikan bupati sebagai pegawai pemerintah kolonial, serta menjual tanah negara kepada swasta (tanah partikelir). Analisis kritis terhadap perubahan kedudukan bupati pada masa itu adalah...",
+    "options": [
+      "Bupati bergeser dari penguasa wilayah yang jabatannya turun-temurun menjadi pegawai kolonial yang digaji dan dapat diberhentikan sehingga kehilangan kedaulatan otonom.",
+      "Kedudukan bupati menjadi lebih berdaulat daripada gubernur jenderal karena berhak menetapkan hukum Eropa secara mandiri.",
+      "Bupati dibebaskan dari kewajiban administrasi pemerintahan dan hanya berperan sebagai pemimpin adat tanpa gaji.",
+      "Reformasi Daendels menghapuskan seluruh perbedaan antara pemerintahan Eropa dan pemerintahan bumiputra.",
+      "Penjualan tanah partikelir meningkatkan otonomi politik bupati atas seluruh tanah di wilayah prefektur."
+    ],
+    "answer": 0,
+    "explanation": "Dijadikannya bupati sebagai pegawai kolonial (bergaji dan bisa dipecat) mengurangi kemandirian/kedaulatan tradisional mereka dan memperkuat sentralisasi kekuasaan kolonial."
+  },
+  {
+    "no": 13,
+    "type": "PG",
+    "text": "Bandingkan sistem ekonomi pada masa Raffles (1811–1816) dengan Tanam Paksa (1830). Raffles memperkenalkan sistem sewa tanah (landrent), sedangkan Tanam Paksa mewajibkan petani menyediakan sebagian tanah (sekitar seperlima) untuk tanaman ekspor dan bekerja untuk pemerintah. Perbedaan mendasar dari kedua kebijakan tersebut dalam hal mekanisme kewajiban rakyat adalah...",
+    "options": [
+      "Sistem sewa tanah Raffles mengarah pada pembayaran pajak bumi oleh petani, sedangkan Tanam Paksa mewajibkan penyediaan lahan tanaman ekspor dan kerja bagi pemerintah.",
+      "Tanam Paksa membebaskan rakyat dari kewajiban menanam komoditas ekspor, sedangkan sewa tanah mewajibkan kerja paksa tanpa bayaran.",
+      "Kedua kebijakan sama-sama melarang perdagangan hasil bumi dan menghapuskan seluruh bentuk pungutan kepada rakyat.",
+      "Sewa tanah hanya berlaku bagi pengusaha perkebunan swasta Eropa, sedangkan Tanam Paksa hanya berlaku bagi pegawai kolonial.",
+      "Tanam Paksa memberi petani kebebasan penuh menentukan harga jual komoditas di pasar bebas dunia."
+    ],
+    "answer": 0,
+    "explanation": "Raffles menerapkan landrent (sewa/pajak tanah), sedangkan Tanam Paksa (1830) menuntut penyediaan bagian tanah untuk tanaman ekspor dan kewajiban kerja bagi pemerintah kolonial."
+  },
+  {
+    "no": 14,
+    "type": "PG",
+    "text": "Kritik terhadap penderitaan akibat Tanam Paksa—termasuk karya Multatuli (Eduard Douwes Dekker) lewat novel Max Havelaar (1860)—serta menguatnya golongan pengusaha di Belanda mendorong lahirnya Politik Liberal (pintu terbuka) sesudah 1870 melalui Undang-Undang Agraria dan Undang-Undang Gula. Jika membandingkan dampak sosial-ekonomi Tanam Paksa dan Politik Liberal, kesimpulan yang tepat adalah...",
+    "options": [
+      "Pelaku utama bergeser dari pemerintah kolonial ke pengusaha swasta dengan munculnya buruh upahan dan urbanisasi, meskipun rakyat tetap menghadapi kemiskinan.",
+      "Politik Liberal langsung menghapuskan seluruh kemiskinan rakyat dan mengakhiri penguasaan modal swasta di perkebunan.",
+      "Pada masa Politik Liberal, tanah rakyat bebas dijual secara permanen kepada siapa saja tanpa aturan pembatasan.",
+      "Tanam Paksa memicu arus urbanisasi ke kota-kota pelabuhan besar, sedangkan Politik Liberal melarang perpindahan penduduk.",
+      "Undang-Undang Agraria dan Undang-Undang Gula diterbitkan pada 1830 untuk memperkuat monopoli VOC."
+    ],
+    "answer": 0,
+    "explanation": "Sesudah 1870, peran modal swasta meningkat (UU Agraria dan UU Gula), memunculkan buruh upahan dan urbanisasi ke kota/perkebunan, namun kondisi kesejahteraan rakyat tetap memprihatinkan."
+  },
+  {
+    "no": 15,
+    "type": "PG",
+    "text": "Pada 1901 Ratu Wilhelmina mengumumkan Politik Etis (politik balas budi) yang diperjuangkan antara lain melalui Trias van Deventer (irigasi, edukasi, emigrasi). Namun dalam praktiknya, kebijakan ini bersifat diskriminatif dan membuka akses pendidikan terbatas. Dampak jangka panjang yang tidak disengaja dari aspek edukasi tersebut bagi sejarah Indonesia adalah...",
+    "options": [
+      "Lahirlah golongan terpelajar bumiputra yang mengenal gagasan modern dan kemudian mempelopori pergerakan nasional.",
+      "Seluruh rakyat bumiputra memperoleh pendidikan tinggi gratis secara merata tanpa pembedaan golongan sosial.",
+      "Pemerintah kolonial menyerahkan kekuasaan pemerintahan secara damai kepada lulusan STOVIA pada tahun 1902.",
+      "Pendidikan kolonial menghapuskan stratifikasi sosial antara golongan Eropa, Asing Timur, dan Bumiputra.",
+      "Edukasi membuat masyarakat menolak seluruh bentuk organisasi modern dan kembali ke perang kedaerahan."
+    ],
+    "answer": 0,
+    "explanation": "Meski akses pendidikan dibatasi dan diarahkan memenuhi kebutuhan tenaga kolonial, munculnya kaum terpelajar justru menjadi salah satu pendorong utama kebangkitan pergerakan nasional."
+  },
+  {
+    "no": 16,
+    "type": "PG",
+    "text": "Dalam struktur sosial masyarakat Hindia Belanda, penduduk dibedakan ke dalam lapisan Eropa (lapisan atas), Asing Timur seperti Tionghoa, Arab, dan India (lapisan tengah), serta Bumiputra (lapisan bawah), disertai sistem pendidikan berjenjang seperti ELS, HIS, Sekolah Desa, MULO, AMS, HBS, STOVIA, dan Rechtsschool. Bagaimana stratifikasi sosial dan pendidikan tersebut memicu kesadaran kebangsaan?",
+    "options": [
+      "Diskriminasi akses pendidikan, jabatan, dan kedudukan hukum menumbuhkan rasa ketidakadilan dan senasib sepenanggungan yang mendorong kesadaran berbangsa.",
+      "Stratifikasi sosial menyamakan hak hukum seluruh golongan sehingga tidak ada lagi pembedaan antara Bumiputra dan Eropa.",
+      "Sekolah Desa memberikan akses langsung ke jabatan tinggi pemerintahan kolonial bagi seluruh lapisan masyarakat.",
+      "Golongan Bumiputra berada pada lapisan hukum tertinggi sehingga memimpin penyusunan peraturan kolonial.",
+      "Perbedaan jenjang sekolah membuat pelajar bumiputra tidak dapat membaca gagasan kebangsaan maupun berorganisasi."
+    ],
+    "answer": 0,
+    "explanation": "Ketidakadilan hukum, pembatasan akses pendidikan/jabatan, serta pengalaman diskriminasi melahirkan kesadaran senasib dan dorongan memperjuangkan martabat serta kebangsaan."
+  },
+  {
+    "no": 17,
+    "type": "PG",
+    "text": "Nasionalisme di Asia tumbuh akibat kombinasi faktor internal dan eksternal, seperti penderitaan akibat kolonialisme, pendidikan modern, kemenangan Jepang atas Rusia (1905), dan Revolusi Xinhai di Tiongkok (1911). Mengapa kemenangan Jepang atas Rusia pada 1905 memiliki makna psikologis-ideologis bagi bangsa-bangsa terjajah di Asia?",
+    "options": [
+      "Peristiwa tersebut menunjukkan bahwa bangsa Asia mampu mengalahkan kekuatan bangsa Eropa sehingga menumbuhkan rasa percaya diri untuk melawan dominasi asing.",
+      "Peristiwa tersebut membuktikan bahwa Rusia adalah satu-satunya negara Eropa yang memiliki angkatan perang lemah di Asia.",
+      "Kemenangan Jepang langsung memerdekakan seluruh negara di Asia Tenggara dan Afrika pada tahun yang sama.",
+      "Peristiwa tersebut membuat bangsa Asia mengadopsi sistem monarki absolut yang sama persis dengan Dinasti Qing.",
+      "Kemenangan Jepang menghentikan seluruh pengaruh pendidikan modern di kalangan pemuda Asia."
+    ],
+    "answer": 0,
+    "explanation": "Kemenangan Jepang atas Rusia (1905) mematahkan anggapan ketidakmampuan bangsa Asia menghadapi kekuatan Barat dan menginspirasi kebangkitan nasional di berbagai wilayah Asia."
+  },
+  {
+    "no": 18,
+    "type": "PG",
+    "text": "Sun Yat Sen merumuskan San Min Chu I (Tiga Asas Rakyat)—Tsu Min (nasionalisme), Chuan Min (demokrasi), dan Min Sheng (kesejahteraan rakyat)—serta mendirikan Tong Meng Hui (1905) hingga Revolusi Xinhai (1911) menjatuhkan Dinasti Qing dan melahirkan Republik Tiongkok (1912). Jika dicermati, asas Min Sheng menjawab persoalan utama berupa...",
+    "options": [
+      "Kemiskinan dan ketimpangan ekonomi agar rakyat memperoleh kehidupan ekonomi yang layak.",
+      "Kekuasaan monarki absolut kaisar yang memusatkan seluruh keputusan negara pada satu orang.",
+      "Dominasi militer bangsa asing di pelabuhan-pelabuhan dagang pesisir.",
+      "Penghapusan seluruh bahasa daerah di wilayah Tiongkok bagian selatan.",
+      "Pembentukan persekutuan militer dengan negara-negara Eropa pada Perang Dunia I."
+    ],
+    "answer": 0,
+    "explanation": "Dalam San Min Chu I, Tsu Min menjawab dominasi asing/Manchu, Chuan Min menjawab pemerintahan monarki absolut, dan Min Sheng menjawab kemiskinan serta ketimpangan kesejahteraan rakyat."
+  },
+  {
+    "no": 19,
+    "type": "PG",
+    "text": "Di Filipina, Jose Rizal menempuh jalur reformasi damai dan penyadaran melalui karya seperti Noli Me Tangere (1887) dan El Filibusterismo (1891) serta La Liga Filipina (1892), sedangkan Andres Bonifacio memimpin perlawanan revolusioner melalui Katipunan (1892). Analisis yang tepat mengenai perbedaan pendekatan kedua tokoh tersebut adalah...",
+    "options": [
+      "Rizal menekankan pencerahan, kesadaran sosial, dan reformasi damai, sedangkan Bonifacio mengorganisasi gerakan revolusioner untuk merebut kemerdekaan dari Spanyol.",
+      "Rizal memimpin pemberontakan bersenjata pada 1898, sedangkan Bonifacio menulis novel untuk mempertahankan kekuasaan gereja Spanyol.",
+      "Kedua tokoh menolak seluruh bentuk organisasi dan hanya mengandalkan bantuan militer Amerika Serikat sejak 1887.",
+      "Katipunan didirikan oleh Jose Rizal untuk menggantikan novel Noli Me Tangere sebagai karya sastra.",
+      "Perjuangan di Filipina berakhir tanpa perlawanan setelah La Liga Filipina dibentuk pada 1892."
+    ],
+    "answer": 0,
+    "explanation": "Rizal berfokus pada penyadaran kritis dan reformasi melalui tulisan serta La Liga Filipina, sedangkan Bonifacio menempuh jalan revolusi kemerdekaan lewat Katipunan."
+  },
+  {
+    "no": 20,
+    "type": "PG",
+    "text": "Di India, perjuangan kebangsaan berkembang melalui Indian National Congress (1885) dan kepemimpinan Mahatma Gandhi dengan prinsip tanpa kekerasan (ahimsa), swadesi, dan nonkooperasi. Jika prinsip swadesi dan nonkooperasi diterapkan sebagai strategi perlawanan kolonial, inti gerakannya adalah...",
+    "options": [
+      "Mengandalkan produk/kemandirian dalam negeri (swadesi) dan tidak bekerja sama dengan sistem kolonial sambil menghindari kekerasan fisik (ahimsa).",
+      "Membalas setiap tindakan kolonial dengan serangan militer berskala besar ke ibu kota negara penjajah.",
+      "Meminta pemerintah kolonial memperluas monopoli perdagangan barang impor di pasar lokal.",
+      "Membubarkan seluruh gerakan massa dan menyerahkan nasib bangsa sepenuhnya kepada parlemen luar negeri.",
+      "Mengganti seluruh bahasa lokal dengan bahasa penjajah dalam kegiatan sehari-hari."
+    ],
+    "answer": 0,
+    "explanation": "Ahimsa (tanpa kekerasan), swadesi (kemandirian/produk sendiri), dan nonkooperasi (tidak bekerja sama dengan kolonial) menjadi pilar perjuangan Gandhi di India."
+  },
+  {
+    "no": 21,
+    "type": "PG",
+    "text": "Perang Dunia I (1914–1918) dipicu oleh empat sebab umum—militerisme, imperialisme, sistem aliansi (Triple Entente dan Triple Alliance), dan nasionalisme—serta satu sebab khusus, yaitu pembunuhan Putra Mahkota Austria-Hongaria, Franz Ferdinand, di Sarajevo pada 28 Juni 1914. Bagaimana sistem aliansi memperluas konflik lokal di Balkan menjadi perang berskala luas?",
+    "options": [
+      "Keterikatan perjanjian persekutuan antarnegara membuat konflik yang bermula dari satu peristiwa memicu keterlibatan negara-negara aliansi lainnya.",
+      "Sistem aliansi mewajibkan setiap negara di dunia tetap netral dan melarang pengiriman pasukan ke luar perbatasan.",
+      "Pembunuhan di Sarajevo terjadi karena seluruh negara Eropa sepakat mengakhiri perlombaan senjata dan perebutan jajahan.",
+      "Triple Entente dan Triple Alliance dibentuk setelah Perang Dunia I berakhir untuk membagi wilayah koloni di Afrika.",
+      "Nasionalisme dalam Perang Dunia I berarti seluruh bangsa Eropa menyerahkan kedaulatannya kepada satu pemerintahan dunia."
+    ],
+    "answer": 0,
+    "explanation": "Sistem aliansi mengikat negara-negara sekutu dalam kewajiban saling mendukung ketika sekutu terlibat konflik, sehingga ketegangan cepat meluas menjadi perang besar."
+  },
+  {
+    "no": 22,
+    "type": "PG",
+    "text": "Pergerakan nasional Indonesia menandai pergeseran penting dari perlawanan bersenjata yang bersifat kedaerahan menuju perjuangan modern melalui organisasi, pers, dan pendidikan. Evaluasi yang paling tepat mengenai keunggulan perjuangan berbasis organisasi modern dibandingkan perlawanan lokal masa lalu adalah...",
+    "options": [
+      "Perjuangan terorganisasi secara modern mampu membangun kesadaran kebangsaan yang lebih luas, terstruktur, dan berkesinambungan melampaui batas kedaerahan.",
+      "Perlawanan lokal bersenjata di masa lalu tidak pernah melibatkan tokoh maupun rakyat di daerahnya masing-masing.",
+      "Organisasi modern selalu menggunakan senjata api lebih banyak daripada tentara kerajaan Nusantara.",
+      "Perjuangan modern membuat perbedaan suku dan daerah hilang seketika sebelum organisasi pertama berdiri.",
+      "Organisasi pergerakan tidak pernah memanfaatkan media cetak atau pendidikan dalam menyebarkan gagasan."
+    ],
+    "answer": 0,
+    "explanation": "Pergerakan nasional melalui organisasi, pers, dan pendidikan menyatukan kesadaran kebangsaan yang lebih terarah dan luas dibanding perlawanan fisik yang terpecah per daerah."
+  },
+  {
+    "no": 23,
+    "type": "PG",
+    "text": "Perhatikan organisasi pergerakan berikut: Budi Utomo (20 Mei 1908) yang bersifat sosial-budaya dan pendidikan dengan corak kooperatif; Sarekat Dagang Islam (1905) yang berkembang menjadi Sarekat Islam (1912); dan Indische Partij (25 Desember 1912) yang dipelopori Tiga Serangkai (Douwes Dekker, Tjipto Mangunkusumo, Soewardi Soerjaningrat). Mengapa Indische Partij dianggap sangat mengancam oleh pemerintah Hindia Belanda?",
+    "options": [
+      "Karena bersifat partai politik, menuntut kemerdekaan Hindia, mengkritik kekuasaan kolonial secara terbuka, serta merangkul berbagai golongan tanpa membedakan suku dan keturunan.",
+      "Karena hanya bergerak di bidang simpan-pinjam koperasi desa dan selalu mendukung seluruh kebijakan pajak kolonial.",
+      "Karena didirikan di Belanda oleh mahasiswa yang tidak pernah menulis kritik terhadap pemerintah kolonial.",
+      "Karena membatasi keanggotaan hanya bagi pejabat tinggi pemerintah Hindia Belanda.",
+      "Karena menolak persatuan antargolongan dan hanya memperjuangkan kepentingan satu suku kecil."
+    ],
+    "answer": 0,
+    "explanation": "Indische Partij secara terbuka menuntut kemerdekaan, mengkritik kolonialisme (termasuk tulisan Soewardi 'Als ik eens Nederlander was'), dan mengajak persatuan lintas golongan sehingga ditolak badan hukumnya (1913) dan para pendirinya diasingkan."
+  },
+  {
+    "no": 24,
+    "type": "PG",
+    "text": "Dalam peta strategi pergerakan nasional, terdapat sikap kooperatif (seperti bersedia memanfaatkan jalur resmi atau duduk di Volksraad tahun 1918, sebagaimana tecermin pada ciri Budi Utomo) dan sikap nonkooperatif (menolak bekerja sama dengan lembaga bentukan Belanda serta menuntut kemerdekaan, seperti Indische Partij, PNI, dan Perhimpunan Indonesia). Apa ciri utama dari sikap nonkooperatif?",
+    "options": [
+      "Menuntut kemerdekaan secara eksplisit, menolak ikut serta dalam lembaga bentukan kolonial, dan bertumpu pada kekuatan sendiri serta massa.",
+      "Menerima seluruh peraturan pemerintah kolonial tanpa kritik dan menggantungkan kemerdekaan pada hadiah parlemen Belanda.",
+      "Membatasi kegiatan hanya pada upacara adat istana tanpa tujuan politik kebangsaan.",
+      "Menjadikan keanggotaan Volksraad sebagai satu-satunya cara mencapai kemerdekaan.",
+      "Menghindari seluruh bentuk organisasi dan penerbitan majalah perjuangan."
+    ],
+    "answer": 0,
+    "explanation": "Organisasi nonkooperatif menegaskan tujuan kemerdekaan, menolak kerja sama kelembagaan dengan pemerintah kolonial, dan mengandalkan kekuatan sendiri serta kesadaran massa."
+  },
+  {
+    "no": 25,
+    "type": "PG",
+    "text": "Organisasi mahasiswa di Belanda mengalami perubahan nama dari Indische Vereeniging (1908) menjadi Indonesische Vereeniging (1922) dan Perhimpunan Indonesia (1925), disertai penerbitan majalah Hindia Poetra (1916) hingga Indonesia Merdeka (1924). Apa makna historis dari perubahan nama dan penggunaan istilah 'Indonesia' tersebut?",
+    "options": [
+      "Menunjukkan pergeseran orientasi menjadi perjuangan politik yang sadar akan identitas kebangsaan tunggal bagi seluruh Nusantara, menggantikan sebutan kolonial Hindia Belanda.",
+      "Menunjukkan bahwa pelajar di Belanda ingin memisahkan Pulau Jawa dari seluruh kepulauan lain di Nusantara.",
+      "Menandakan bahwa organisasi tersebut berubah menjadi perkumpulan rekreasi dan olahraga semata.",
+      "Menunjukkan bahwa istilah 'Indonesia' pertama kali diciptakan oleh pemerintah kolonial untuk memecah persatuan.",
+      "Menandakan bahwa Perhimpunan Indonesia menghentikan seluruh kegiatan politik setelah tahun 1922."
+    ],
+    "answer": 0,
+    "explanation": "Pergantian nama dan penggunaan kata 'Indonesia' mencerminkan kesadaran politik dan identitas nasional yang menyatukan seluruh Nusantara secara mandiri dari label kolonial."
+  },
+  {
+    "no": 26,
+    "type": "PG",
+    "text": "Ki Hajar Dewantara mendirikan Taman Siswa pada 3 Juli 1922 di Yogyakarta untuk membangun pendidikan kebangsaan yang memerdekakan lahir dan batin, dengan sistem among serta Patrap Triloka: ing ngarsa sung tuladha, ing madya mangun karsa, dan tut wuri handayani. Jika seorang guru membimbing diskusi proyek siswa dengan memberi teladan sikap, menyemangati di tengah proses, lalu memberi ruang kemandirian sambil mendampingi, ia sedang menerapkan...",
+    "options": [
+      "Prinsip Patrap Triloka dan sistem among secara terpadu dalam menuntun peserta didik.",
+      "Sistem pendidikan kolonial diskriminatif yang berorientasi pada kepentingan administratif pemerintah Hindia Belanda.",
+      "Pendekatan otoriter yang melarang siswa menyampaikan gagasan sendiri selama proses belajar.",
+      "Prinsip nonkooperatif yang menolak seluruh bentuk kegiatan belajar kelompok di sekolah.",
+      "Strategi perdagangan monopoli yang diterapkan oleh kongsi dagang pada abad ke-17."
+    ],
+    "answer": 0,
+    "explanation": "Teladan di depan (ing ngarsa sung tuladha), membangun semangat di tengah (ing madya mangun karsa), dan memberi dorongan/bimbingan dari belakang (tut wuri handayani) merupakan inti Patrap Triloka dalam sistem among Taman Siswa."
+  },
+  {
+    "no": 27,
+    "type": "PG",
+    "text": "Sebelum 1928, banyak organisasi pemuda masih bersifat kedaerahan seperti Jong Java, Jong Sumatranen Bond, dan Jong Ambon. Kongres Pemuda II di Batavia (27–28 Oktober 1928) melahirkan ikrar satu tanah air, satu bangsa, dan satu bahasa persatuan Indonesia, serta memperdengarkan lagu Indonesia Raya karya W.R. Supratman. Mengapa peristiwa ini menjadi tonggak penting pergerakan nasional?",
+    "options": [
+      "Karena menyatukan wawasan, bahasa, dan arah perjuangan pemuda dari berbagai daerah menjadi satu kesatuan kebangsaan Indonesia menuju kemerdekaan.",
+      "Karena menghapuskan seluruh bahasa daerah sehingga masyarakat dilarang berbicara bahasa ibu di rumah.",
+      "Karena menjadi organisasi pemuda pertama yang didirikan sebelum Budi Utomo pada tahun 1908.",
+      "Karena membagi Indonesia menjadi beberapa negara bagian yang berdiri sendiri di bawah pengawasan asing.",
+      "Karena mengakhiri seluruh peran organisasi politik seperti PNI setelah Oktober 1928."
+    ],
+    "answer": 0,
+    "explanation": "Sumpah Pemuda (1928) menyatukan semangat kedaerahan menjadi wawasan kebangsaan tunggal—satu tanah air, satu bangsa, dan satu bahasa persatuan Indonesia."
+  },
+  {
+    "no": 28,
+    "type": "PGK",
+    "text": "Penjelajahan samudra bangsa Eropa pada abad ke-15 dan ke-16 didorong oleh faktor ekonomi, politik, keagamaan, serta kemajuan teknologi pelayaran. Pilihlah <strong>TIGA pernyataan yang tepat</strong> mengenai latar belakang dan tokoh penjelajahan samudra!",
+    "options": [
+      "Rempah-rempah seperti lada, cengkih, dan pala bernilai tinggi di Eropa serta dimanfaatkan untuk pengawet makanan, obat, dan penghangat badan.",
+      "Kemajuan ilmu dan teknologi masa Renaisans seperti kompas, astrolab, peta yang lebih baik, serta kapal karaka dan karavel mendukung pelayaran jarak jauh.",
+      "Bartolomeu Dias mencapai Tanjung Harapan pada 1488, sedangkan pelayaran Magellan (1519–1522) diselesaikan oleh Juan Sebastian Elcano setelah Magellan wafat di Filipina (1521).",
+      "Christopher Columbus berlayar ke barat pada 1492 dan berhasil mencapai Calicut di India pada tahun yang sama.",
+      "Cornelis de Houtman tiba di Banten pada tahun 1453 yang menandai jatuhnya Konstantinopel ke tangan Portugis."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Fungsi rempah, dukungan teknologi navigasi/kapal pada masa Renaisans, serta kronologi Dias (1488) dan Magellan–Elcano (1519–1522) tepat; Columbus tiba di benua Amerika (1492), dan de Houtman tiba di Banten pada 1596."
+  },
+  {
+    "no": 29,
+    "type": "PGK",
+    "text": "Kekuasaan VOC dan perlawanan rakyat Nusantara meninggalkan jejak penting dalam sejarah kolonialisme. Pilihlah <strong>TIGA pernyataan yang tepat</strong> mengenai praktik VOC dan perlawanan terhadapnya!",
+    "options": [
+      "VOC menerapkan monopoli perdagangan, penyerahan wajib (verplichte leverantie) dan kontingen, serta politik adu domba (devide et impera).",
+      "Perlawanan Sultan Agung terhadap Batavia pada 1628 dan 1629 mengalami kendala antara lain akibat masalah logistik dan hancurnya lumbung padi.",
+      "Sultan Ageng Tirtayasa melawan VOC di Banten, sementara perjuangannya melemah akibat konflik dengan putranya, Sultan Haji, yang dibantu VOC.",
+      "VOC dibubarkan pada 31 Desember 1799 karena surplus kas yang sangat besar dan tidak adanya utang maupun biaya perang.",
+      "Perjanjian Bongaya (1667) merupakan kesepakatan damai antara Raden Mas Said dan VOC yang membagi Mataram menjadi Surakarta dan Yogyakarta."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Praktik monopoli, penyerahan wajib/kontingen, dan devide et impera, serta dinamika perjuangan Sultan Agung dan Sultan Ageng Tirtayasa sesuai dengan materi; VOC bubar karena utang/korupsi/biaya perang, dan Perjanjian Bongaya terkait Gowa/Makassar."
+  },
+  {
+    "no": 30,
+    "type": "PGK",
+    "text": "Berbagai kebijakan kolonial setelah VOC bubar membawa dampak sosial-ekonomi yang berbeda bagi masyarakat. Pilihlah <strong>TIGA pernyataan yang tepat</strong> mengenai kebijakan kolonial di Nusantara!",
+    "options": [
+      "Daendels (1808–1811) membangun Jalan Raya Pos (Anyer–Panarukan) dengan kerja paksa dan memusatkan kekuasaan pemerintahan pada gubernur jenderal.",
+      "Raffles (1811–1816) menghapus penyerahan wajib dan kerja paksa serta memperkenalkan sistem sewa tanah (landrent).",
+      "Politik Etis (1901) diumumkan dengan gagasan Trias van Deventer (irigasi, edukasi, emigrasi), namun pelaksanaannya diskriminatif.",
+      "Tanam Paksa (1830) diterapkan oleh Van den Bosch untuk mengisi kas Belanda setelah Perang Jawa (1825–1830) dan memberikan kebebasan penuh kepada petani untuk menentukan harga.",
+      "Undang-Undang Agraria (1870) membolehkan tanah rakyat dijual bebas secara permanen kepada siapa saja di luar pribumi."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Kebijakan Daendels, Raffles, dan Politik Etis (Trias van Deventer) tepat; Tanam Paksa membebani petani dengan aturan dan dampak penderitaan, sedangkan UU Agraria 1870 melarang penjualan tanah rakyat kepada nonpribumi (hanya sewa jangka panjang)."
+  },
+  {
+    "no": 31,
+    "type": "PGK",
+    "text": "Nasionalisme di Asia dan faktor pemicu Perang Dunia I ikut membentuk kesadaran pergerakan bangsa-bangsa terjajah. Pilihlah <strong>TIGA pernyataan yang tepat</strong> mengenai nasionalisme Asia dan Perang Dunia I!",
+    "options": [
+      "Sun Yat Sen mendirikan Tong Meng Hui (1905) dan merumuskan San Min Chu I (Tsu Min, Chuan Min, Min Sheng) menjelang Revolusi Xinhai (1911).",
+      "Di India, Indian National Congress berdiri pada 1885 dan Mahatma Gandhi mengembangkan perjuangan tanpa kekerasan (ahimsa), swadesi, serta nonkooperasi.",
+      "Sebab khusus Perang Dunia I (1914–1918) adalah pembunuhan Putra Mahkota Austria-Hongaria, Franz Ferdinand, di Sarajevo pada 28 Juni 1914.",
+      "Sebab umum Perang Dunia I hanya terdiri atas satu faktor saja, yaitu kemenangan Jepang atas Rusia pada tahun 1905.",
+      "Jose Rizal memimpin revolusi bersenjata melalui organisasi Katipunan pada tahun 1887 untuk mendirikan Republik Tiongkok."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "San Min Chu I dan Sun Yat Sen, perjuangan di India (INC dan Gandhi), serta sebab khusus Perang Dunia I di Sarajevo (1914) tepat; sebab umum Perang Dunia I ada empat (militerisme, imperialisme, sistem aliansi, nasionalisme), dan Katipunan dipimpin Bonifacio di Filipina."
+  },
+  {
+    "no": 32,
+    "type": "PGK",
+    "text": "Berbagai organisasi dan nilai perjuangan pergerakan nasional menjadi fondasi berdirinya bangsa Indonesia. Pilihlah <strong>TIGA pernyataan yang tepat</strong> mengenai organisasi dan nilai pergerakan nasional!",
+    "options": [
+      "Budi Utomo berdiri pada 20 Mei 1908 di bidang sosial-budaya dan pendidikan, sedangkan Muhammadiyah dan Sarekat Islam berkembang pada tahun 1912.",
+      "Partai Nasional Indonesia (PNI) berdiri pada 4 Juli 1927 dengan tokoh Soekarno sebagai partai politik yang berjuang untuk Indonesia merdeka.",
+      "Nilai-nilai perjuangan seperti persatuan/gotong royong, pendidikan/literasi, toleransi, tanggung jawab, dan pemanfaatan sarana modern (media sosial/komunitas) tetap relevan hari ini.",
+      "Sumpah Pemuda (28 Oktober 1928) menetapkan bahasa daerah masing-masing sebagai satu-satunya bahasa persatuan menggantikan bahasa Indonesia.",
+      "Organisasi bersifat kooperatif selalu menolak duduk di lembaga seperti Volksraad dan menuntut kemerdekaan langsung tanpa perundingan."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Budi Utomo (1908), Muhammadiyah & Sarekat Islam (1912), PNI (1927) bersama Soekarno, serta relevansi nilai perjuangan masa kini tepat; Sumpah Pemuda menetapkan bahasa Indonesia sebagai bahasa persatuan, dan sikap kooperatif justru memanfaatkan jalur/lembaga resmi seperti Volksraad."
+  },
+  {
+    "no": 33,
+    "type": "TF",
+    "text": "Analisislah materi kedatangan bangsa Barat dan penjelajahan samudra. Tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!",
+    "statements": [
+      {
+        "text": "Jatuhnya Konstantinopel pada 1453 mempersempit jalur perdagangan rempah Eropa melalui Laut Tengah sehingga mendorong pencarian rute laut langsung ke timur.",
+        "correct": true
+      },
+      {
+        "text": "Christopher Columbus yang berlayar untuk Spanyol pada 1492 tiba di benua Amerika, bukan di India.",
+        "correct": true
+      },
+      {
+        "text": "Alfonso de Albuquerque merebut Malaka pada tahun 1596 dan mendirikan VOC sebagai kongsi dagang Belanda.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pernyataan 1 dan 2 Benar. Pernyataan 3 Salah karena Malaka direbut Portugis (Alfonso de Albuquerque) pada 1511, sedangkan de Houtman tiba di Banten pada 1596 dan VOC didirikan pada 1602."
+  },
+  {
+    "no": 34,
+    "type": "TF",
+    "text": "Analisislah materi kekuasaan VOC dan perlawanan terhadap kolonialisme. Tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!",
+    "statements": [
+      {
+        "text": "VOC dipimpin oleh dewan 17 direktur (Heeren XVII) dan memiliki hak oktroi yang mencakup monopoli perdagangan, militer, perjanjian, mata uang, serta pemerintahan/peradilan.",
+        "correct": true
+      },
+      {
+        "text": "Kapitan Pattimura (Thomas Matulessy) memimpin perlawanan rakyat Maluku pada 1817 termasuk penyerbuan Benteng Duurstede di Saparua sebelum akhirnya ditangkap dan dihukum gantung di Ambon.",
+        "correct": true
+      },
+      {
+        "text": "Perjanjian Giyanti (1755) menyatukan kembali seluruh wilayah Mataram di bawah kekuasaan penuh VOC tanpa pembagian wilayah kerajaan.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pernyataan 1 dan 2 Benar. Pernyataan 3 Salah karena Perjanjian Giyanti (1755) membagi Mataram menjadi Surakarta dan Yogyakarta."
+  },
+  {
+    "no": 35,
+    "type": "TF",
+    "text": "Analisislah materi kebijakan kolonial dan dampaknya bagi masyarakat. Tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!",
+    "statements": [
+      {
+        "text": "Pada masa Politik Liberal (sesudah 1870), perkembangan perkebunan, pertambangan, dan usaha swasta mendorong urbanisasi ke kota-kota seperti Medan, Surabaya, dan Batavia.",
+        "correct": true
+      },
+      {
+        "text": "Perubahan kedudukan bupati menjadi pegawai pemerintah kolonial membuat mereka digaji dan dapat dipecat sehingga kehilangan kedaulatan otonomnya.",
+        "correct": true
+      },
+      {
+        "text": "Undang-Undang Gula (Suiker Wet) tahun 1870 menetapkan bahwa seluruh perkebunan gula hanya boleh dikelola oleh pemerintah pusat dan dilarang keras melibatkan swasta.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pernyataan 1 dan 2 Benar. Pernyataan 3 Salah karena Undang-Undang Gula (1870) justru membuka industri gula bagi pihak swasta dan menghapus monopoli pemerintah secara bertahap."
+  },
+  {
+    "no": 36,
+    "type": "TF",
+    "text": "Analisislah materi nasionalisme dan pergerakan nasional di Asia. Tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!",
+    "statements": [
+      {
+        "text": "Penjajahan Barat yang menimbulkan penderitaan dan diskriminasi melahirkan rasa senasib sepenanggungan sebagai salah satu pendorong utama tumbuhnya nasionalisme di Asia.",
+        "correct": true
+      },
+      {
+        "text": "Revolusi Xinhai (1911) menjatuhkan Dinasti Qing dan diikuti berdirinya Republik Tiongkok pada tahun 1912.",
+        "correct": true
+      },
+      {
+        "text": "Perang Dunia I berlangsung pada tahun 1905–1908 dan dipicu oleh berdirinya Budi Utomo di Batavia.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pernyataan 1 dan 2 Benar. Pernyataan 3 Salah karena Perang Dunia I berlangsung pada 1914–1918 dengan sebab khusus pembunuhan Franz Ferdinand di Sarajevo (28 Juni 1914)."
+  },
+  {
+    "no": 37,
+    "type": "TF",
+    "text": "Analisislah materi tokoh, organisasi, dan nilai pergerakan nasional. Tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!",
+    "statements": [
+      {
+        "text": "Pendirian organisasi modern seperti Budi Utomo, Sarekat Islam, dan Indische Partij menandai kebangkitan nasional yang mengedepankan kesadaran berbangsa dan persatuan.",
+        "correct": true
+      },
+      {
+        "text": "Dalam Kongres Pemuda II (27–28 Oktober 1928), lagu Indonesia Raya karya W.R. Supratman diperdengarkan untuk pertama kalinya.",
+        "correct": true
+      },
+      {
+        "text": "Konsep 'tut wuri handayani' dalam Patrap Triloka Ki Hajar Dewantara berarti guru berada di depan untuk memberi teladan tanpa memberikan dorongan bagi murid.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pernyataan 1 dan 2 Benar. Pernyataan 3 Salah karena 'tut wuri handayani' berarti di belakang memberi dorongan, sedangkan 'ing ngarsa sung tuladha' berarti di depan memberi teladan."
+  },
+  {
+    "no": 38,
+    "type": "ESSAY",
+    "text": "Kolonialisme di Nusantara berlangsung melalui beberapa fase, mulai dari monopoli VOC dan perang perlawanan daerah hingga kebijakan pemerintahan kolonial (seperti Daendels, Raffles, Tanam Paksa, Politik Liberal, dan Politik Etis). Analisislah bagaimana kebijakan ekonomi dan sosial kolonial—terutama Tanam Paksa, Politik Liberal, dan pendidikan/stratifikasi sosial pada masa Politik Etis—membawa penderitaan sekaligus secara tidak langsung memicu kesadaran kebangsaan Indonesia!",
+    "rubric": "<strong>Kunci Jawaban & Pedoman Analisis (Skor Maksimal 100):</strong><br>1. <strong>Dampak Ekonomi & Sosial Kolonialisme (35%):</strong> Menjelaskan beban penderitaan rakyat akibat monopoli, kerja paksa/penyerahan wajib, Tanam Paksa (1830), serta eksploitasi/upah dan stratifikasi sosial pada masa Politik Liberal (sesudah 1870) dan sistem kelas/pendidikan kolonial.<br>2. <strong>Mekanisme Lahirnya Kesadaran Kebangsaan (35%):</strong> Menunjukkan bagaimana diskriminasi, penderitaan bersama (senasib sepenanggungan), serta akses pendidikan pada masa Politik Etis (1901) melahirkan kaum terpelajar yang memahami gagasan modern, persatuan, dan kemerdekaan.<br>3. <strong>Keterkaitan Antara Kolonialisme dan Pergerakan Nasional (30%):</strong> Menghubungkan fase perlawanan kedaerahan yang terpecah dengan pergeseran menuju organisasi pergerakan nasional modern yang berwawasan kebangsaan."
+  },
+  {
+    "no": 39,
+    "type": "ESSAY",
+    "text": "Bandingkan dan evaluasilah strategi perjuangan tokoh nasionalisme di Asia dan di Indonesia—misalnya perbedaan pendekatan reformasi/penyadaran dan revolusi di Filipina (Jose Rizal dan Andres Bonifacio) atau prinsip perjuangan di India (Mahatma Gandhi) dengan strategi organisasi kooperatif dan nonkooperatif di Indonesia (seperti Budi Utomo, Indische Partij, Perhimpunan Indonesia, dan PNI). Mengapa variasi strategi tersebut tetap bermuara pada penguatan kesadaran kebangsaan?",
+    "rubric": "<strong>Kunci Jawaban & Pedoman Analisis (Skor Maksimal 100):</strong><br>1. <strong>Perbandingan Strategi Perjuangan (40%):</strong> Menguraikan perbedaan taktik secara akurat, misalnya reformasi/karya tulis dan organisasi di satu sisi versus perlawanan revolusioner/tanpa kekerasan (ahimsa, swadesi, nonkooperasi), serta perbedaan jalur kooperatif (memanfaatkan ruang/lembaga resmi) dan nonkooperatif (menolak kerja sama dengan kolonial dan menuntut kemerdekaan).<br>2. <strong>Analisis Konteks & Kekuatan/Risiko Strategi (30%):</strong> Menilai bagaimana kondisi kekuasaan kolonial dan pengawasan pemerintah memengaruhi pilihan taktik organisasi maupun tokoh.<br>3. <strong>Sintesis Kesadaran Kebangsaan (30%):</strong> Menyimpulkan bahwa perbedaan metode tersebut saling melengkapi dalam memperluas kesadaran identitas bersama, kritik terhadap kolonialisme, dan cita-cita kemerdekaan."
+  },
+  {
+    "no": 40,
+    "type": "ESSAY",
+    "text": "Pergerakan nasional berpuncak pada Sumpah Pemuda 28 Oktober 1928 yang menyatukan pemuda dari latar belakang kedaerahan dalam satu tanah air, satu bangsa, dan satu bahasa persatuan Indonesia, serta ditopang oleh gagasan pendidikan Ki Hajar Dewantara (Taman Siswa dan Patrap Triloka). Evaluasilah bagaimana nilai-nilai persatuan, pendidikan, toleransi, dan tanggung jawab tersebut dapat diterapkan secara kritis dan konkret oleh pelajar masa kini di era digital dan media sosial!",
+    "rubric": "<strong>Kunci Jawaban & Pedoman Analisis (Skor Maksimal 100):</strong><br>1. <strong>Makna Sumpah Pemuda & Pendidikan Kebangsaan (30%):</strong> Menjelaskan pergeseran dari wawasan kedaerahan menuju persatuan Indonesia serta peran pendidikan yang memerdekakan dan menuntun (Patrap Triloka).<br>2. <strong>Evaluasi Kritis Tantangan Era Digital (30%):</strong> Menganalisis peluang sekaligus risiko di era digital/media sosial, seperti polarisasi/intoleransi, informasi yang tidak terverifikasi, atau sekadar berpendapat tanpa tindakan nyata.<br>3. <strong>Penerapan Konkret Pelajar Masa Kini (40%):</strong> Merumuskan langkah nyata yang selaras dengan nilai perjuangan, seperti merawat toleransi lintas latar belakang, memperkuat literasi dan tanggung jawab dalam bermedia sosial, serta terlibat dalam aksi solidaritas/komunitas."
+  }
+];
+
+let currentIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let raguFlags = new Array(questions.length).fill(false);
+let isSubmitted = false;
+
+// Randomize option order per question while updating answer keys accurately
+questions.forEach((q, idx) => {
+  if (q.type === "PG") {
+    const indexedOpts = q.options.map((text, origIdx) => ({
+      text,
+      isCorrect: origIdx === q.answer
+    }));
+    shuffleArray(indexedOpts);
+    q.options = indexedOpts.map(item => item.text);
+    q.answer = indexedOpts.findIndex(item => item.isCorrect);
+    userAnswers[idx] = null;
+  } else if (q.type === "PGK") {
+    const indexedOpts = q.options.map((text, origIdx) => ({
+      text,
+      isCorrect: q.answers.includes(origIdx)
+    }));
+    shuffleArray(indexedOpts);
+    q.options = indexedOpts.map(item => item.text);
+    q.answers = indexedOpts
+      .map((item, newIdx) => (item.isCorrect ? newIdx : -1))
+      .filter(newIdx => newIdx !== -1);
+    userAnswers[idx] = [];
+  } else if (q.type === "TF") {
+    shuffleArray(q.statements);
+    userAnswers[idx] = new Array(q.statements.length).fill(null);
+  }
+});
+
+function isAnswered(idx) {
+  const q = questions[idx];
+  const ans = userAnswers[idx];
+  if (q.type === "PG") return ans !== null;
+  if (q.type === "PGK") return Array.isArray(ans) && ans.length > 0;
+  if (q.type === "TF") return Array.isArray(ans) && ans.every(v => v !== null);
+  if (q.type === "ESSAY") return typeof ans === "string" && ans.trim().length > 0;
+  return false;
+}
+
+function renderQuestion() {
+  const q = questions[currentIndex];
+  const area = document.getElementById("questionArea");
+  const expBox = document.getElementById("explanationBox");
+
+  document.getElementById("qNumberBadge").textContent = `Soal No. ${q.no} / ${questions.length}`;
+
+  let typeLabel = "Pilihan Ganda Biasa (A–E)";
+  if (q.type === "PGK") typeLabel = "Pilihan Ganda Kompleks (Pilih 3 Jawaban)";
+  if (q.type === "TF") typeLabel = "Benar / Salah (Analisis Pernyataan)";
+  if (q.type === "ESSAY") typeLabel = "Uraian / Esai Analisis HOTS";
+  document.getElementById("qTypeBadge").textContent = typeLabel;
+
+  let html = `<div class="q-text">${q.text}</div>`;
+
+  if (q.type === "PG") {
+    const letters = ["A", "B", "C", "D", "E"];
+    html += `<div class="options-list">`;
+    q.options.forEach((opt, i) => {
+      const selected = userAnswers[currentIndex] === i;
+      let extraClass = selected ? "selected" : "";
+      if (isSubmitted) {
+        if (i === q.answer) extraClass += " correct-review";
+        else if (selected && i !== q.answer) extraClass += " wrong-review";
+      }
+      html += `
+        <div class="option-item ${extraClass}" onclick="selectPG(${i})">
+          <div class="opt-letter">${letters[i]}</div>
+          <div class="opt-content">${opt}</div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  } else if (q.type === "PGK") {
+    html += `<div class="options-list">`;
+    q.options.forEach((opt, i) => {
+      const selected = userAnswers[currentIndex].includes(i);
+      let extraClass = selected ? "selected" : "";
+      if (isSubmitted) {
+        if (q.answers.includes(i)) extraClass += " correct-review";
+        else if (selected && !q.answers.includes(i)) extraClass += " wrong-review";
+      }
+      html += `
+        <div class="option-item ${extraClass}" onclick="togglePGK(${i})">
+          <div class="opt-checkbox">${selected ? "&#10003;" : ""}</div>
+          <div class="opt-content">${opt}</div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  } else if (q.type === "TF") {
+    html += `
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th>Pernyataan Analisis</th>
+            <th>Benar</th>
+            <th>Salah</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+    q.statements.forEach((st, i) => {
+      const val = userAnswers[currentIndex][i];
+      let statusBadge = "";
+      if (isSubmitted) {
+        const isCorrect = val === st.correct;
+        statusBadge = isCorrect
+          ? `<div style="color:#16a34a; font-weight:700; font-size:12px; margin-top:4px;">&#10003; Tepat (${st.correct ? 'Benar' : 'Salah'})</div>`
+          : `<div style="color:#dc2626; font-weight:700; font-size:12px; margin-top:4px;">&#10007; Seharusnya: ${st.correct ? 'Benar' : 'Salah'}</div>`;
+      }
+      html += `
+        <tr>
+          <td>${st.text}${statusBadge}</td>
+          <td class="tf-radio-cell">
+            <button class="tf-btn ${val === true ? 'active-true' : ''}" onclick="setTF(${i}, true)">Benar</button>
+          </td>
+          <td class="tf-radio-cell">
+            <button class="tf-btn ${val === false ? 'active-false' : ''}" onclick="setTF(${i}, false)">Salah</button>
+          </td>
+        </tr>
+      `;
+    });
+    html += `</tbody></table>`;
+  } else if (q.type === "ESSAY") {
+    const val = userAnswers[currentIndex] || "";
+    html += `
+      <textarea class="essay-textarea" placeholder="Tuliskan jawaban analisis lengkap dan sistematis Anda di sini..." oninput="saveEssay(this.value)" ${isSubmitted ? 'readonly' : ''}>${val}</textarea>
+    `;
+  }
+
+  area.innerHTML = html;
+
+  // Explanation / Rubric box
+  if (isSubmitted) {
+    expBox.classList.add("show");
+    if (q.type === "ESSAY") {
+      expBox.innerHTML = q.rubric;
+    } else {
+      expBox.innerHTML = `<strong>Pembahasan:</strong><br>${q.explanation}`;
+    }
+  } else {
+    expBox.classList.remove("show");
+  }
+
+  // Update Navigation Buttons
+  document.getElementById("btnPrev").disabled = currentIndex === 0;
+  const btnRagu = document.getElementById("btnRagu");
+  btnRagu.textContent = raguFlags[currentIndex] ? "Hapus Ragu-ragu" : "Ragu-ragu";
+
+  const btnNext = document.getElementById("btnNext");
+  if (currentIndex === questions.length - 1) {
+    if (!isSubmitted) {
+      btnNext.textContent = "Selesai & Koreksi";
+      btnNext.className = "nav-btn btn-finish";
+      btnNext.onclick = submitExam;
+    } else {
+      btnNext.textContent = "Lihat Ringkasan Skor";
+      btnNext.className = "nav-btn btn-next";
+      btnNext.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  } else {
+    btnNext.textContent = "Selanjutnya";
+    btnNext.className = "nav-btn btn-next";
+    btnNext.onclick = nextQuestion;
+  }
+
+  renderGrid();
+}
+
+function selectPG(optIdx) {
+  if (isSubmitted) return;
+  userAnswers[currentIndex] = optIdx;
+  renderQuestion();
+}
+
+function togglePGK(optIdx) {
+  if (isSubmitted) return;
+  const arr = userAnswers[currentIndex];
+  const pos = arr.indexOf(optIdx);
+  if (pos > -1) arr.splice(pos, 1);
+  else arr.push(optIdx);
+  renderQuestion();
+}
+
+function setTF(stmtIdx, val) {
+  if (isSubmitted) return;
+  userAnswers[currentIndex][stmtIdx] = val;
+  renderQuestion();
+}
+
+function saveEssay(text) {
+  if (isSubmitted) return;
+  userAnswers[currentIndex] = text;
+  renderGrid();
+}
+
+function toggleRagu() {
+  raguFlags[currentIndex] = !raguFlags[currentIndex];
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextQuestion() {
+  if (currentIndex < questions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function jumpTo(idx) {
+  currentIndex = idx;
+  toggleModal(false);
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleModal(open) {
+  const modal = document.getElementById("soalModal");
+  if (open) {
+    renderGrid();
+    modal.classList.add("open");
+  } else {
+    modal.classList.remove("open");
+  }
+}
+
+function renderGrid() {
+  const grid = document.getElementById("gridSoal");
+  let html = "";
+  questions.forEach((q, idx) => {
+    let cls = "grid-item";
+    if (idx === currentIndex) cls += " current";
+    if (raguFlags[idx]) cls += " ragu";
+    else if (isAnswered(idx)) cls += " answered";
+
+    let shortType = "PG";
+    if (q.type === "PGK") shortType = "PGK";
+    if (q.type === "TF") shortType = "B/S";
+    if (q.type === "ESSAY") shortType = "ESAI";
+
+    html += `
+      <button class="${cls}" onclick="jumpTo(${idx})">
+        <span>${q.no}</span>
+        <span class="grid-tag">${shortType}</span>
+      </button>
+    `;
+  });
+  grid.innerHTML = html;
+}
+
+function submitExam() {
+  if (!isSubmitted) {
+    const unanswered = questions.filter((_, i) => !isAnswered(i)).length;
+    if (unanswered > 0) {
+      const ok = confirm(`Masih ada ${unanswered} soal yang belum dijawab lengkap. Yakin ingin menyelesaikan dan mengoreksi ujian?`);
+      if (!ok) return;
+    }
+  }
+  isSubmitted = true;
+  toggleModal(false);
+
+  // Calculate Objective Score (37 questions: 27 PG + 5 PGK + 5 TF)
+  let correctCount = 0;
+  let totalObj = 37;
+
+  questions.forEach((q, idx) => {
+    const ans = userAnswers[idx];
+    if (q.type === "PG") {
+      if (ans === q.answer) correctCount += 1;
+    } else if (q.type === "PGK") {
+      if (Array.isArray(ans) && ans.length === q.answers.length && q.answers.every(a => ans.includes(a))) {
+        correctCount += 1;
+      }
+    } else if (q.type === "TF") {
+      if (Array.isArray(ans) && q.statements.every((st, sIdx) => ans[sIdx] === st.correct)) {
+        correctCount += 1;
+      }
+    }
+  });
+
+  const score = Math.round((correctCount / totalObj) * 100);
+  const summary = document.getElementById("resultSummary");
+  summary.classList.add("show");
+  document.getElementById("scoreDisplay").textContent = `Skor Objektif: ${score} / 100`;
+  document.getElementById("scoreDetail").textContent = `Benar sempurna ${correctCount} dari ${totalObj} soal objektif. Untuk 3 soal Esai (No. 38–40), silakan cocokkan dengan pedoman rubrik pembahasan di bawah tiap soal.`;
+  document.getElementById("btnSubmitModal").style.display = "none";
+
+  currentIndex = 0;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Initial render
+renderQuestion();
+</script>
 </body>
 </html>
